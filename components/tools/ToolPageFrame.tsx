@@ -28,7 +28,7 @@ export function ToolPageFrame({
 
   return (
     <Page header={<Header />} footer={<Footer />}>
-      <Container className="flex flex-col gap-5 py-6 sm:py-10">
+      <Container className="flex max-w-6xl flex-col gap-4 py-6 sm:py-10">
         <Link
           href="/tools"
           className="button button--tertiary button--md self-start"
@@ -38,11 +38,11 @@ export function ToolPageFrame({
           {copy.tool.allTools}
         </Link>
 
-        <Card className="mx-auto w-full max-w-5xl overflow-hidden dark:bg-default/20">
-          <Card.Header className="gap-4">
+        <Card className="mx-auto w-full min-w-0 max-w-5xl border border-border shadow-none">
+          <Card.Header className="gap-4 border-b border-border pb-4">
             <div className="flex items-start gap-3">
               {icon ? (
-                <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-default shadow-sm">
+                <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-default">
                   {icon}
                 </span>
               ) : null}
@@ -52,7 +52,9 @@ export function ToolPageFrame({
               </div>
             </div>
           </Card.Header>
-          <Card.Content className="py-5 sm:py-6">{children}</Card.Content>
+          <Card.Content className="min-w-0 py-4 sm:py-6">
+            {children}
+          </Card.Content>
         </Card>
       </Container>
     </Page>

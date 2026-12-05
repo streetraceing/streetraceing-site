@@ -302,7 +302,10 @@ export function TinyUrlForm() {
         ) : null}
 
         {!isLoadingItems && !error && items.length === 0 ? (
-          <Card variant="secondary" className="dark:bg-default/20">
+          <Card
+            variant="secondary"
+            className="min-w-0 border border-border shadow-none"
+          >
             <Card.Content className="text-sm text-muted">
               {strings.emptyList}
             </Card.Content>
@@ -315,7 +318,7 @@ export function TinyUrlForm() {
               <Card
                 key={item.code}
                 variant="secondary"
-                className="dark:bg-default/20"
+                className="min-w-0 border border-border shadow-none"
               >
                 <Card.Header>
                   <Card.Title className="truncate">

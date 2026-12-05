@@ -24,8 +24,8 @@ export function SharedDataContent({
 
   return (
     <Page header={<Header />} footer={<Footer />}>
-      <Container className="flex items-center py-12 sm:py-20">
-        <Card className="mx-auto w-full max-w-3xl dark:bg-default/20">
+      <Container className="flex items-start py-8 sm:py-12">
+        <Card className="mx-auto w-full min-w-0 max-w-3xl border border-border shadow-none">
           <Card.Header className="gap-2">
             <Typography.Heading level={1}>
               {externalUrl

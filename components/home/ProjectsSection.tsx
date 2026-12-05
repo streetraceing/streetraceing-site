@@ -15,7 +15,7 @@ import {
   Typography,
 } from '@heroui/react';
 import Fuse from 'fuse.js';
-import { X } from 'lucide-react';
+import { RotateCcw } from 'lucide-react';
 import { useDeferredValue, useMemo, useState } from 'react';
 
 type ProjectSort = 'relevance' | 'progress-desc' | 'name-asc';
@@ -39,7 +39,7 @@ export function ProjectsSection() {
   const [query, setQuery] = useState('');
   const deferredQuery = useDeferredValue(query);
   const [selectedStatus, setSelectedStatus] = useState<ProjectStatus>();
-  const [sort, setSort] = useState<ProjectSort>('progress-desc');
+  const [sort, setSort] = useState<ProjectSort>('relevance');
   const collator = useMemo(
     () => new Intl.Collator(getLocaleTag(locale), { sensitivity: 'base' }),
     [locale],
@@ -104,7 +104,7 @@ export function ProjectsSection() {
   return (
     <section
       id="projects"
-      className="scroll-mt-16 flex flex-col gap-4 border-t pt-4"
+      className="scroll-mt-20 flex flex-col gap-4 border-t border-border pt-6 sm:pt-8"
     >
       <Typography.Heading level={2}>
         {copy.home.projectsTitle.replace(
@@ -113,7 +113,7 @@ export function ProjectsSection() {
         )}
       </Typography.Heading>
 
-      <div className="flex flex-col gap-3">
+      <div className="grid gap-3 lg:grid-cols-2 lg:items-end">
         <SearchField value={query} onChange={setQuery} fullWidth>
           <Label className="sr-only">{copy.home.projectsSearchLabel}</Label>
           <SearchField.Group>
@@ -125,7 +125,7 @@ export function ProjectsSection() {
           </SearchField.Group>
         </SearchField>
 
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-end">
+        <div className="grid gap-3 sm:grid-cols-2">
           <div className="flex min-w-0 flex-1 items-end gap-2">
             <Select
               className="min-w-0 flex-1"
@@ -165,23 +165,11 @@ export function ProjectsSection() {
                 </ListBox>
               </Select.Popover>
             </Select>
-            {selectedStatus ? (
-              <Button
-                aria-label={copy.home.clearFilters}
-                isIconOnly
-                type="button"
-                size="sm"
-                variant="tertiary"
-                onPress={() => setSelectedStatus(undefined)}
-              >
-                <X className="size-4" />
-              </Button>
-            ) : null}
           </div>
 
           <div className="flex items-end gap-2 sm:shrink-0">
             <Select
-              className="min-w-0 flex-1 sm:w-72 sm:flex-none"
+              className="min-w-0 flex-1"
               value={sort}
               onChange={(value) => {
                 if (
@@ -193,7 +181,7 @@ export function ProjectsSection() {
                 }
               }}
             >
-              <Label className="sm:sr-only">{copy.home.projectsSort}</Label>
+              <Label>{copy.home.projectsSort}</Label>
               <Select.Trigger>
                 <Select.Value />
                 <Select.Indicator />
@@ -221,28 +209,39 @@ export function ProjectsSection() {
                 </ListBox>
               </Select.Popover>
             </Select>
-            {sort !== 'relevance' ? (
-              <Button
-                aria-label={copy.home.clearSort}
-                isIconOnly
-                type="button"
-                size="sm"
-                variant="tertiary"
-                onPress={() => setSort('relevance')}
-              >
-                <X className="size-4" />
-              </Button>
-            ) : null}
           </div>
         </div>
       </div>
 
-      <div className="flex flex-col gap-4">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <p role="status" className="text-sm text-muted">
+          {copy.toolsPage.resultCount.replace(
+            '{count}',
+            String(projects.length),
+          )}
+        </p>
+        {query || selectedStatus || sort !== 'relevance' ? (
+          <Button
+            size="sm"
+            variant="tertiary"
+            onPress={() => {
+              setQuery('');
+              setSelectedStatus(undefined);
+              setSort('relevance');
+            }}
+          >
+            <RotateCcw className="size-4" aria-hidden="true" />
+            {copy.toolsPage.resetAll}
+          </Button>
+        ) : null}
+      </div>
+
+      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
         {projects.map((project) => (
           <ProjectCard key={project.slug} project={project} />
         ))}
         {projects.length === 0 ? (
-          <Card variant="secondary">
+          <Card variant="secondary" className="col-span-full">
             <Card.Content className="text-sm text-muted">
               {copy.home.noProjects}
             </Card.Content>

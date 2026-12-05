@@ -453,7 +453,7 @@ export function Header() {
   }
 
   return (
-    <div className="sticky top-0 z-50 sm:bg-background/75 backdrop-blur-xl [-webkit-backdrop-filter:blur(16px)] bg-background">
+    <div className="sticky top-0 z-50 bg-background">
       <NextLink
         href="#main-content"
         onClick={handleSkipNavigation}
@@ -461,7 +461,7 @@ export function Header() {
       >
         {copy.header.skipToContent}
       </NextLink>
-      <header className="relative z-20 border-b">
+      <header className="relative z-20 border-b border-border">
         <Container className="grid h-16 grid-cols-[minmax(0,1fr)_auto] items-center gap-2 sm:gap-4 min-[1180px]:grid-cols-[auto_minmax(0,1fr)_auto]">
           <NextLink
             href="/"
@@ -477,9 +477,8 @@ export function Header() {
               alt={copy.header.logoAlt}
               width={40}
               height={40}
-              preload
               loading="eager"
-              className="size-6 rounded-full"
+              className="size-8 rounded-full"
             />
             <Typography.Paragraph className="truncate">
               {siteConfig.name}
@@ -553,7 +552,7 @@ export function Header() {
         >
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 z-0 bg-background sm:bg-background/75 backdrop-blur-2xl [-webkit-backdrop-filter:blur(24px)]"
+            className="pointer-events-none absolute inset-0 z-0 bg-background"
           />
           <Container className="relative z-10 flex flex-col gap-4 py-4">
             <Typography.Heading level={2} className="text-base">

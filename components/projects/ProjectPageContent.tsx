@@ -37,7 +37,7 @@ export function ProjectPageContent({
 
   return (
     <Page header={<Header />} footer={<Footer />}>
-      <Container className="flex flex-col gap-5 py-6 sm:py-10">
+      <Container className="flex max-w-5xl flex-col gap-4 py-6 sm:py-10">
         <Link
           href="/#projects"
           className="button button--tertiary button--md self-start"
@@ -48,18 +48,14 @@ export function ProjectPageContent({
         </Link>
 
         <Card className="mx-auto w-full max-w-4xl overflow-hidden">
-          <Card.Header className="relative gap-3 border-b bg-surface-secondary/45 py-6 sm:py-8">
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -right-16 -top-20 size-56 rounded-full bg-accent/10 blur-3xl"
-            />
+          <Card.Header className="gap-3 border-b border-border pb-4">
             <div className="flex items-start gap-3">
               {project.icon && (
-                <span className="relative grid size-12 shrink-0 place-items-center rounded-2xl bg-default shadow-sm">
+                <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-default">
                   <project.icon className="size-6" />
                 </span>
               )}
-              <div className="relative flex min-w-0 flex-col gap-1">
+              <div className="flex min-w-0 flex-col gap-1">
                 <Typography.Heading level={1}>
                   {project.name}
                 </Typography.Heading>
@@ -69,12 +65,10 @@ export function ProjectPageContent({
               </div>
             </div>
           </Card.Header>
-          <Card.Content className="py-5 sm:py-6">
+          <Card.Content className="gap-6 py-4 sm:py-6">
+            <ProjectActions project={project} showProjectPageLink={false} />
             <ProjectDetails project={project} sectionHeadingLevel={2} />
           </Card.Content>
-          <Card.Footer>
-            <ProjectActions project={project} showProjectPageLink={false} />
-          </Card.Footer>
         </Card>
 
         {documentation ? (

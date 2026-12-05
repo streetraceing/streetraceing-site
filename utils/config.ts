@@ -450,10 +450,10 @@ export const mainPageConfig: MainPageConfig = {
       slug: 'tiny-url',
       category: 'data',
       featured: true,
-      name: text('Tiny URL и другие данные', 'Tiny URL and other data'),
+      name: text('Короткие ссылки и данные', 'Short links and data'),
       description: text(
-        'Сохраняй ссылку, текст или другие данные и получай короткий адрес.',
-        'Save a link, text, or other data and get a short address.',
+        'Создай короткую ссылку на URL, текст или JSON.',
+        'Create a short link to a URL, text or JSON.',
       ),
       icon: ExternalLink,
       status: 'available',
@@ -484,10 +484,10 @@ export const mainPageConfig: MainPageConfig = {
       category: 'data',
       featured: true,
       component: 'json-viewer',
-      name: text('JSON Viewer', 'JSON Viewer'),
+      name: text('Просмотр JSON', 'JSON viewer'),
       description: text(
-        'Проверка, форматирование и удобный просмотр JSON без лишних сервисов.',
-        'Validate, format, and inspect JSON without extra services.',
+        'Проверка, форматирование и просмотр JSON.',
+        'Validate, format and inspect JSON.',
       ),
       icon: Braces,
       status: 'available',
@@ -501,7 +501,7 @@ export const mainPageConfig: MainPageConfig = {
       slug: 'uuid-generator',
       category: 'developer',
       component: 'uuid-generator',
-      name: text('Генератор UUID', 'UUID Generator'),
+      name: text('Генератор UUID', 'UUID generator'),
       description: text(
         'Генератор UUID для тестовых данных, API и баз данных.',
         'Generate UUIDs for test data, APIs, and databases.',
@@ -535,7 +535,7 @@ export const mainPageConfig: MainPageConfig = {
       slug: 'slug-generator',
       category: 'text',
       component: 'slug-generator',
-      name: text('Генератор slug', 'Slug Generator'),
+      name: text('Генератор slug', 'Slug generator'),
       description: text(
         'Превращает заголовки в аккуратные адреса: транслит кириллицы и чистый разделитель.',
         'Turns headings into clean address slugs with Cyrillic transliteration.',
@@ -569,7 +569,7 @@ export const mainPageConfig: MainPageConfig = {
       slug: 'base-converter',
       category: 'developer',
       component: 'base-converter',
-      name: text('Конвертер систем счисления', 'Number Base Converter'),
+      name: text('Конвертер систем счисления', 'Number base converter'),
       description: text(
         'Переводит числа между BIN, OCT, DEC и HEX, поддерживая большие значения.',
         'Converts numbers between BIN, OCT, DEC, and HEX, including big values.',
@@ -586,7 +586,7 @@ export const mainPageConfig: MainPageConfig = {
       slug: 'url-codec',
       category: 'developer',
       component: 'url-codec',
-      name: text('URL Encode/Decode', 'URL Encode/Decode'),
+      name: text('Кодирование URL', 'URL encode/decode'),
       description: text(
         'Кодирует и декодирует текст для безопасной передачи в ссылках и параметрах.',
         'Encodes and decodes text for safe use in links and query parameters.',
@@ -604,7 +604,7 @@ export const mainPageConfig: MainPageConfig = {
       category: 'security',
       featured: true,
       component: 'password-generator',
-      name: text('Генератор паролей', 'Password Generator'),
+      name: text('Генератор паролей', 'Password generator'),
       description: text(
         'Криптографически стойкие пароли с настройкой длины и набора символов.',
         'Cryptographically secure passwords with configurable length and character sets.',
@@ -621,7 +621,7 @@ export const mainPageConfig: MainPageConfig = {
       slug: 'jwt-inspector',
       category: 'security',
       component: 'jwt-inspector',
-      name: text('JWT Inspector', 'JWT Inspector'),
+      name: text('Разбор JWT', 'JWT inspector'),
       description: text(
         'Локально декодирует header и payload JWT, показывает сроки действия и служебные claims.',
         'Locally decodes JWT headers and payloads and shows timing claims.',
@@ -638,7 +638,7 @@ export const mainPageConfig: MainPageConfig = {
       slug: 'hash-generator',
       category: 'security',
       component: 'hash-generator',
-      name: text('Генератор хешей', 'Hash Generator'),
+      name: text('Генератор хешей', 'Hash generator'),
       description: text(
         'SHA-256, SHA-384 и SHA-512 для текста или локального файла без загрузки на сервер.',
         'SHA-256, SHA-384, and SHA-512 for text or local files without uploads.',
@@ -655,7 +655,7 @@ export const mainPageConfig: MainPageConfig = {
       slug: 'hmac-generator',
       category: 'security',
       component: 'hmac-generator',
-      name: text('Генератор HMAC', 'HMAC Generator'),
+      name: text('Генератор HMAC', 'HMAC generator'),
       description: text(
         'HMAC-подпись SHA-256/384/512 для текста с секретным ключом, полностью локально.',
         'HMAC SHA-256/384/512 signatures for text with a secret key, fully local.',
@@ -672,7 +672,7 @@ export const mainPageConfig: MainPageConfig = {
       slug: 'regex-tester',
       category: 'developer',
       component: 'regex-tester',
-      name: text('Тестер RegExp', 'RegExp Tester'),
+      name: text('Тестер RegExp', 'RegExp tester'),
       description: text(
         'Проверяет регулярные выражения, позиции совпадений и группы захвата прямо в браузере.',
         'Tests regular expressions, match positions, and capture groups in the browser.',
@@ -689,7 +689,7 @@ export const mainPageConfig: MainPageConfig = {
       slug: 'url-inspector',
       category: 'developer',
       component: 'url-inspector',
-      name: text('URL Inspector', 'URL Inspector'),
+      name: text('Разбор URL', 'URL inspector'),
       description: text(
         'Разбирает URL по частям и удаляет распространённые рекламные и аналитические параметры.',
         'Breaks URLs into parts and removes common advertising and analytics parameters.',
@@ -706,7 +706,7 @@ export const mainPageConfig: MainPageConfig = {
       slug: 'timestamp-converter',
       category: 'time-design',
       component: 'timestamp-converter',
-      name: text('Конвертер времени', 'Timestamp Converter'),
+      name: text('Конвертер времени', 'Timestamp converter'),
       description: text(
         'Преобразует Unix timestamp, ISO и обычные даты в несколько удобных форматов.',
         'Converts Unix timestamps, ISO values, and common dates into useful formats.',
@@ -740,7 +740,7 @@ export const mainPageConfig: MainPageConfig = {
       slug: 'text-diff',
       category: 'text',
       component: 'text-diff',
-      name: text('Сравнение текста', 'Text Diff'),
+      name: text('Сравнение текста', 'Text diff'),
       description: text(
         'Построчно сравнивает две версии текста и показывает добавления и удаления.',
         'Compares two text versions line by line and shows additions and removals.',
@@ -757,7 +757,7 @@ export const mainPageConfig: MainPageConfig = {
       slug: 'color-contrast',
       category: 'time-design',
       component: 'color-contrast',
-      name: text('Контраст цветов', 'Color Contrast'),
+      name: text('Контраст цветов', 'Color contrast'),
       description: text(
         'Проверяет контраст двух HEX-цветов и соответствие уровням WCAG AA и AAA.',
         'Checks two HEX colors against WCAG AA and AAA contrast levels.',
@@ -774,7 +774,7 @@ export const mainPageConfig: MainPageConfig = {
       slug: 'color-converter',
       category: 'time-design',
       component: 'color-converter',
-      name: text('Конвертер цветов', 'Color Converter'),
+      name: text('Конвертер цветов', 'Color converter'),
       description: text(
         'Переводит HEX в RGB и HSL с моментальным предпросмотром значения.',
         'Converts HEX to RGB and HSL with an instant value preview.',
@@ -791,7 +791,7 @@ export const mainPageConfig: MainPageConfig = {
       slug: 'cron-builder',
       category: 'time-design',
       component: 'cron-builder',
-      name: text('Конструктор Cron', 'Cron Builder'),
+      name: text('Конструктор Cron', 'Cron builder'),
       description: text(
         'Собирает распространённые пятичастные cron-выражения из понятного расписания.',
         'Builds common five-field cron expressions from a readable schedule.',
@@ -838,7 +838,7 @@ export const mainPageConfig: MainPageConfig = {
       slug: 'unicode-inspector',
       category: 'text',
       component: 'unicode-inspector',
-      name: text('Инспектор Unicode', 'Unicode Inspector'),
+      name: text('Инспектор Unicode', 'Unicode inspector'),
       description: text(
         'Показывает невидимые символы, кодовые точки, байты UTF-8 и формы нормализации NFC, NFD, NFKC и NFKD.',
         'Shows invisible characters, code points, UTF-8 bytes, and NFC, NFD, NFKC, and NFKD normalization forms.',
@@ -855,7 +855,7 @@ export const mainPageConfig: MainPageConfig = {
       slug: 'semver-sorter',
       category: 'developer',
       component: 'semver-sorter',
-      name: text('Сортировка версий', 'SemVer Sorter'),
+      name: text('Сортировка версий', 'SemVer sorter'),
       description: text(
         'Сравнивает и сортирует версии по SemVer 2.0.0, учитывая префиксы и игнорируя метаданные сборки.',
         'Compares and sorts versions by SemVer 2.0.0, honoring prereleases and ignoring build metadata.',
@@ -872,7 +872,7 @@ export const mainPageConfig: MainPageConfig = {
       slug: 'unix-permissions',
       category: 'developer',
       component: 'unix-permissions',
-      name: text('Права Unix', 'Unix Permissions'),
+      name: text('Права Unix', 'Unix permissions'),
       description: text(
         'Переводит восьмеричный режим в символьный и обратно, включая setuid, setgid и sticky bit.',
         'Converts octal modes to symbolic form and back, including setuid, setgid, and the sticky bit.',
@@ -889,7 +889,7 @@ export const mainPageConfig: MainPageConfig = {
       slug: 'subnet-calculator',
       category: 'developer',
       component: 'subnet-calculator',
-      name: text('Подсети IPv4', 'IPv4 Subnets'),
+      name: text('Подсети IPv4', 'IPv4 subnets'),
       description: text(
         'Считает маску, адрес сети, широковещательный адрес и диапазон хостов по записи вида 192.168.1.130/26.',
         'Calculates the mask, network and broadcast addresses, and host range from a value like 192.168.1.130/26.',
@@ -923,6 +923,11 @@ export const headerConfig: HeaderConfig = {
       href: '/#bio',
     },
     {
+      icon: FolderOpen,
+      label: text('Проекты', 'Projects'),
+      href: '/#projects',
+    },
+    {
       icon: BarChart3,
       label: text('Статистика', 'Stats'),
       href: '/#stats',
@@ -931,11 +936,6 @@ export const headerConfig: HeaderConfig = {
       icon: Newspaper,
       label: text('Новости', 'News'),
       href: '/#news',
-    },
-    {
-      icon: FolderOpen,
-      label: text('Проекты', 'Projects'),
-      href: '/#projects',
     },
     {
       icon: Hammer,
@@ -969,7 +969,7 @@ export const footerConfig: FooterConfig = {
     },
     {
       icon: FaGithub,
-      label: 'Github',
+      label: 'GitHub',
       href: 'https://github.com/streetraceing',
     },
     {

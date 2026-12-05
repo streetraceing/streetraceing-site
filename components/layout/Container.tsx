@@ -7,7 +7,7 @@ export function Container({
   return (
     <div
       className={classMerge(
-        'mx-auto w-full max-w-360 px-4 sm:px-6 lg:px-8',
+        'mx-auto w-full max-w-320 px-4 sm:px-6 lg:px-8',
         className,
       )}
       {...props}

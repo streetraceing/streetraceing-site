@@ -302,7 +302,7 @@ function renderOutputLine(
       <span
         className={
           format === 'secret'
-            ? 'font-semibold tracking-wide text-fuchsia-700 dark:text-fuchsia-300'
+            ? 'font-semibold text-fuchsia-700 dark:text-fuchsia-300'
             : 'font-medium text-sky-700 dark:text-sky-300'
         }
       >
@@ -320,7 +320,7 @@ export function ToolOutput({
   format = 'plain',
 }: ToolOutputProps) {
   const { copy } = useLocale();
-  const copyFeedback = useTransientValue<boolean>();
+  const copyFeedback = useTransientValue<'copied' | 'error'>();
   const lines = content.split('\n');
   const showLineNumbers = [
     'json',
@@ -333,29 +333,48 @@ export function ToolOutput({
   async function copyOutput() {
     try {
       await navigator.clipboard.writeText(content);
-      copyFeedback.show(true);
+      copyFeedback.show('copied');
     } catch {
-      copyFeedback.clear();
+      copyFeedback.show('error');
     }
   }
 
   return (
-    <Card variant="secondary" className="dark:bg-default/20">
+    <Card
+      variant="secondary"
+      className="min-w-0 border border-border shadow-none"
+    >
       <Card.Header className="flex-row items-center justify-between gap-3">
-        <Card.Title className="truncate">
+        <Card.Title className="min-w-0 wrap-break-word">
           {label ?? copy.tool.output}
         </Card.Title>
         <Button
           isIconOnly
-          aria-label={copy.tool.copyOutput}
+          aria-label={
+            copyFeedback.value === 'copied'
+              ? copy.tool.copied
+              : copy.tool.copyOutput
+          }
           size="sm"
           variant="tertiary"
           onPress={() => void copyOutput()}
         >
-          {copyFeedback.value ? <Check /> : <Copy />}
+          {copyFeedback.value === 'copied' ? <Check /> : <Copy />}
         </Button>
       </Card.Header>
-      <Card.Content>
+      <Card.Content className="min-w-0">
+        <span
+          role="status"
+          className={
+            copyFeedback.value === 'error' ? 'text-sm text-danger' : 'sr-only'
+          }
+        >
+          {copyFeedback.value === 'copied'
+            ? copy.tool.copied
+            : copyFeedback.value === 'error'
+              ? copy.tool.copyFailed
+              : ''}
+        </span>
         <pre className="max-h-96 overflow-auto whitespace-pre-wrap wrap-break-word rounded-lg bg-surface p-3 font-mono text-sm leading-6">
           <code className="block min-w-full">
             {lines.map((line, index) => (
@@ -375,7 +394,7 @@ export function ToolOutput({
                     {index + 1}
                   </span>
                 ) : null}
-                <span className="min-w-0 whitespace-pre-wrap break-all">
+                <span className="min-w-0 whitespace-pre-wrap wrap-break-word">
                   {line
                     ? renderOutputLine(line, format, `line-${index}`)
                     : '\u00A0'}

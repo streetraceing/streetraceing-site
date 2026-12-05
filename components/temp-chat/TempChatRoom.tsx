@@ -254,7 +254,7 @@ function ChatMessageRow({
         </div>
 
         {isEditing ? (
-          <div className="flex flex-col gap-2 rounded-2xl bg-surface-tertiary px-3.5 py-2.5">
+          <div className="flex flex-col gap-2 rounded-xl bg-surface-tertiary px-3.5 py-2.5">
             <TextArea
               aria-label={labels.editMessage}
               rows={3}
@@ -1217,7 +1217,7 @@ export function TempChatRoom({ code }: { code: string }) {
             aria-live="polite"
             aria-relevant="additions"
             aria-atomic="false"
-            className="flex h-96 flex-col gap-4 overflow-y-auto rounded-2xl border bg-surface-secondary/45 p-4"
+            className="flex h-[min(60dvh,36rem)] min-h-64 flex-col gap-4 overflow-y-auto rounded-xl border border-border bg-surface p-3 sm:p-4"
           >
             {messages.length === 0 ? (
               <Typography.Paragraph className="text-sm text-muted">
@@ -1305,7 +1305,7 @@ export function TempChatRoom({ code }: { code: string }) {
                 {files.map((file, fileIndex) => (
                   <li
                     key={`${file.name}-${fileIndex}`}
-                    className="flex items-center justify-between gap-2 rounded-xl border bg-surface-secondary px-3 py-2 text-sm"
+                    className="flex items-center justify-between gap-2 rounded-lg border border-border bg-surface-secondary px-3 py-2 text-sm"
                   >
                     <span className="flex min-w-0 items-center gap-2">
                       <FileText className="size-4 shrink-0 text-muted" />

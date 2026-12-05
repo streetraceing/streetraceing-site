@@ -23,7 +23,7 @@ export function ProfileAvatar() {
   }
 
   const avatar = (
-    <Avatar className="h-48 w-48 shadow-2xl dark:shadow-muted/25">
+    <Avatar className="size-28 sm:size-40">
       <Avatar.Image alt="streetraceing" src="/images/streetraceing.jpeg" />
       <Avatar.Fallback>ST</Avatar.Fallback>
     </Avatar>
@@ -35,7 +35,7 @@ export function ProfileAvatar() {
         href="/#bio"
         role="button"
         aria-label={copy.avatar.title}
-        className="h-48 w-48 select-none"
+        className="size-28 shrink-0 rounded-full focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent sm:size-40"
         onClick={(event) => {
           event.preventDefault();
           setIsOpen(true);
@@ -46,10 +46,10 @@ export function ProfileAvatar() {
           avatar
         ) : (
           <Tilt
-            tiltMaxAngleX={10}
-            tiltMaxAngleY={10}
+            tiltMaxAngleX={5}
+            tiltMaxAngleY={5}
             tiltReverse
-            scale={1.05}
+            scale={1.02}
             perspective={750}
           >
             {avatar}

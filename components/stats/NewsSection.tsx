@@ -126,7 +126,10 @@ function DevUpdateCard({ update, isAuthor, onChanged }: DevUpdateCardProps) {
   );
 
   return (
-    <Card variant="default" className="dark:bg-default/20">
+    <Card
+      variant="default"
+      className="min-w-0 border border-border shadow-none"
+    >
       <Card.Header className="gap-2">
         <div className="flex items-start justify-between gap-3">
           <div className="flex flex-wrap items-center gap-2">
@@ -356,7 +359,7 @@ export function NewsSection({
   return (
     <section
       id="news"
-      className="scroll-mt-16 flex flex-col gap-3 border-t pt-4"
+      className="scroll-mt-20 flex flex-col gap-4 border-t border-border pt-6 sm:pt-8"
       aria-labelledby="updates-heading"
     >
       <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
@@ -369,9 +372,9 @@ export function NewsSection({
           </Typography.Paragraph>
         </div>
         {pagination && (
-          <Chip size="sm" variant="secondary" className="px-2 max-w-fit">
+          <p className="text-sm text-muted">
             {strings.total.replace('{count}', String(pagination.total))}
-          </Chip>
+          </p>
         )}
       </div>
 
@@ -473,7 +476,7 @@ export function NewsSection({
 
         <div className="flex items-end gap-2 sm:shrink-0">
           <Select
-            className="min-w-0 flex-1 sm:w-72 sm:flex-none"
+            className="min-w-0 flex-1 sm:w-52 sm:flex-none"
             value={selectedSort}
             onChange={(value) => {
               if (value === 'newest' || value === 'oldest') {
@@ -481,7 +484,7 @@ export function NewsSection({
               }
             }}
           >
-            <Label className="sm:sr-only">{strings.sort}</Label>
+            <Label>{strings.sort}</Label>
             <Select.Trigger>
               <Select.Value />
               <Select.Indicator />

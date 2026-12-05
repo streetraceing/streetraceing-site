@@ -60,7 +60,10 @@ export function ProjectDetails({
         <ul className="flex flex-col gap-2 text-sm text-muted">
           {project.highlights.map((highlight) => (
             <li key={highlight.ru} className="flex gap-2">
-              <Check className="mt-0.5 size-4 shrink-0 text-success" />
+              <Check
+                className="mt-0.5 size-4 shrink-0 text-success"
+                aria-hidden="true"
+              />
               <span>{getText(highlight, locale)}</span>
             </li>
           ))}
@@ -81,7 +84,7 @@ export function ProjectDetails({
                     alt={getText(screenshot.alt, locale)}
                     fill
                     sizes="(min-width: 640px) 50vw, 100vw"
-                    className="object-cover"
+                    className="object-contain"
                   />
                 </div>
                 {screenshot.caption ? (

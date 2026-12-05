@@ -15,7 +15,7 @@ import {
   Typography,
 } from '@heroui/react';
 import Fuse from 'fuse.js';
-import { RotateCcw, SearchX, X } from 'lucide-react';
+import { RotateCcw, SearchX } from 'lucide-react';
 import { useDeferredValue, useMemo, useState } from 'react';
 
 type ToolSort = 'relevance' | 'name-asc';
@@ -95,12 +95,12 @@ export function ToolsDirectory() {
   }
 
   return (
-    <div className="flex flex-col gap-8 lg:gap-10">
+    <div className="flex flex-col gap-4">
       <section
-        className="flex flex-col gap-5"
+        className="flex flex-col gap-4"
         aria-labelledby="tools-catalog-heading"
       >
-        <div className="flex max-w-2xl flex-col gap-1">
+        <div className="sr-only">
           <Typography.Heading id="tools-catalog-heading" level={2}>
             {strings.catalogTitle}
           </Typography.Heading>
@@ -109,152 +109,115 @@ export function ToolsDirectory() {
           </Typography.Paragraph>
         </div>
 
-        <Card className="border-0 dark:bg-default/20">
-          <Card.Content className="flex flex-col gap-4">
-            <SearchField
-              value={query}
-              onChange={setQuery}
-              fullWidth
-              variant="secondary"
-            >
-              <Label className="sr-only">{strings.searchLabel}</Label>
-              <SearchField.Group>
-                <SearchField.SearchIcon />
-                <SearchField.Input placeholder={strings.searchPlaceholder} />
-                <SearchField.ClearButton />
-              </SearchField.Group>
-            </SearchField>
+        <div className="grid gap-3 lg:grid-cols-2 lg:items-end">
+          <SearchField value={query} onChange={setQuery} fullWidth>
+            <Label className="sr-only">{strings.searchLabel}</Label>
+            <SearchField.Group>
+              <SearchField.SearchIcon />
+              <SearchField.Input placeholder={strings.searchPlaceholder} />
+              <SearchField.ClearButton />
+            </SearchField.Group>
+          </SearchField>
 
-            <div className="flex flex-col gap-3 sm:flex-row sm:items-end">
-              <div className="flex min-w-0 flex-1 items-end gap-2">
-                <Select
-                  className="min-w-0 flex-1"
-                  value={selectedCategory ?? ALL_FILTER_ID}
-                  variant="secondary"
-                  onChange={(value) => {
-                    if (value === ALL_FILTER_ID || value === null) {
-                      setSelectedCategory(undefined);
-                      return;
-                    }
+          <div className="grid gap-3 sm:grid-cols-2">
+            <div className="flex min-w-0 flex-1 items-end gap-2">
+              <Select
+                className="min-w-0 flex-1"
+                value={selectedCategory ?? ALL_FILTER_ID}
+                onChange={(value) => {
+                  if (value === ALL_FILTER_ID || value === null) {
+                    setSelectedCategory(undefined);
+                    return;
+                  }
 
-                    if (
-                      typeof value === 'string' &&
-                      toolCategories.includes(value as ToolCategory)
-                    ) {
-                      setSelectedCategory(value as ToolCategory);
-                    }
-                  }}
-                >
-                  <Label>{strings.filters}</Label>
-                  <Select.Trigger>
-                    <Select.Value />
-                    <Select.Indicator />
-                  </Select.Trigger>
-                  <Select.Popover>
-                    <ListBox>
-                      <ListBox.Item
-                        id={ALL_FILTER_ID}
-                        textValue={strings.allCategories}
-                      >
-                        {strings.allCategories}
-                        <ListBox.ItemIndicator />
-                      </ListBox.Item>
-                      {toolCategories.map((category) => (
-                        <ListBox.Item
-                          key={category}
-                          id={category}
-                          textValue={strings.categories[category]}
-                        >
-                          {strings.categories[category]}
-                          <ListBox.ItemIndicator />
-                        </ListBox.Item>
-                      ))}
-                    </ListBox>
-                  </Select.Popover>
-                </Select>
-                {selectedCategory ? (
-                  <Button
-                    aria-label={strings.clearFilters}
-                    isIconOnly
-                    type="button"
-                    size="sm"
-                    variant="tertiary"
-                    onPress={() => setSelectedCategory(undefined)}
-                  >
-                    <X className="size-4" />
-                  </Button>
-                ) : null}
-              </div>
-
-              <div className="flex items-end gap-2 sm:shrink-0">
-                <Select
-                  className="min-w-0 flex-1 sm:w-72 sm:flex-none"
-                  value={sort}
-                  variant="secondary"
-                  onChange={(value) => {
-                    if (value === 'relevance' || value === 'name-asc') {
-                      setSort(value);
-                    }
-                  }}
-                >
-                  <Label className="sm:sr-only">{strings.sort}</Label>
-                  <Select.Trigger>
-                    <Select.Value />
-                    <Select.Indicator />
-                  </Select.Trigger>
-                  <Select.Popover>
-                    <ListBox>
-                      <ListBox.Item
-                        id="relevance"
-                        textValue={strings.sortRelevance}
-                      >
-                        {strings.sortRelevance}
-                        <ListBox.ItemIndicator />
-                      </ListBox.Item>
-                      <ListBox.Item id="name-asc" textValue={strings.sortName}>
-                        {strings.sortName}
-                        <ListBox.ItemIndicator />
-                      </ListBox.Item>
-                    </ListBox>
-                  </Select.Popover>
-                </Select>
-                {sort !== 'relevance' ? (
-                  <Button
-                    aria-label={strings.clearSort}
-                    isIconOnly
-                    type="button"
-                    size="sm"
-                    variant="tertiary"
-                    onPress={() => setSort('relevance')}
-                  >
-                    <X className="size-4" />
-                  </Button>
-                ) : null}
-              </div>
-            </div>
-
-            <div className="flex min-h-8 flex-wrap items-center justify-between gap-3 border-t pt-4">
-              <p
-                className="text-sm text-muted"
-                role="status"
-                aria-live="polite"
+                  if (
+                    typeof value === 'string' &&
+                    toolCategories.includes(value as ToolCategory)
+                  ) {
+                    setSelectedCategory(value as ToolCategory);
+                  }
+                }}
               >
-                {strings.resultCount.replace('{count}', String(tools.length))}
-              </p>
-              {hasActiveControls ? (
-                <Button
-                  size="sm"
-                  type="button"
-                  variant="tertiary"
-                  onPress={resetControls}
-                >
-                  <RotateCcw className="size-4" />
-                  {strings.resetAll}
-                </Button>
-              ) : null}
+                <Label>{strings.filters}</Label>
+                <Select.Trigger>
+                  <Select.Value />
+                  <Select.Indicator />
+                </Select.Trigger>
+                <Select.Popover>
+                  <ListBox>
+                    <ListBox.Item
+                      id={ALL_FILTER_ID}
+                      textValue={strings.allCategories}
+                    >
+                      {strings.allCategories}
+                      <ListBox.ItemIndicator />
+                    </ListBox.Item>
+                    {toolCategories.map((category) => (
+                      <ListBox.Item
+                        key={category}
+                        id={category}
+                        textValue={strings.categories[category]}
+                      >
+                        {strings.categories[category]}
+                        <ListBox.ItemIndicator />
+                      </ListBox.Item>
+                    ))}
+                  </ListBox>
+                </Select.Popover>
+              </Select>
             </div>
-          </Card.Content>
-        </Card>
+
+            <div className="flex items-end gap-2 sm:shrink-0">
+              <Select
+                className="min-w-0 flex-1"
+                value={sort}
+                onChange={(value) => {
+                  if (value === 'relevance' || value === 'name-asc') {
+                    setSort(value);
+                  }
+                }}
+              >
+                <Label>{strings.sort}</Label>
+                <Select.Trigger>
+                  <Select.Value />
+                  <Select.Indicator />
+                </Select.Trigger>
+                <Select.Popover>
+                  <ListBox>
+                    <ListBox.Item
+                      id="relevance"
+                      textValue={strings.sortRelevance}
+                    >
+                      {strings.sortRelevance}
+                      <ListBox.ItemIndicator />
+                    </ListBox.Item>
+                    <ListBox.Item id="name-asc" textValue={strings.sortName}>
+                      {strings.sortName}
+                      <ListBox.ItemIndicator />
+                    </ListBox.Item>
+                  </ListBox>
+                </Select.Popover>
+              </Select>
+            </div>
+          </div>
+
+          <div className="flex min-h-8 flex-wrap items-center justify-between gap-3 lg:col-span-2">
+            <p className="text-sm text-muted" role="status" aria-live="polite">
+              {strings.resultCount.replace('{count}', String(tools.length))}
+            </p>
+            {hasActiveControls ? (
+              <Button
+                size="sm"
+                type="button"
+                variant="tertiary"
+                onPress={resetControls}
+              >
+                <RotateCcw className="size-4" />
+                {strings.resetAll}
+              </Button>
+            ) : null}
+          </div>
+        </div>
 
         <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
           {tools.map((tool) => (
@@ -263,10 +226,10 @@ export function ToolsDirectory() {
           {tools.length === 0 ? (
             <Card
               variant="secondary"
-              className="border-0 dark:bg-default/20 md:col-span-2 xl:col-span-3"
+              className="col-span-full border border-border shadow-none"
             >
               <Card.Content className="items-center gap-3 py-10 text-center">
-                <span className="grid size-12 place-items-center rounded-2xl bg-default text-muted shadow-sm">
+                <span className="grid size-12 place-items-center rounded-lg bg-default text-muted">
                   <SearchX className="size-5" />
                 </span>
                 <Typography.Heading level={3}>

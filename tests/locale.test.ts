@@ -13,6 +13,32 @@ import {
 
 const requestUrl = 'https://example.test/api/auth/session';
 
+test('authored interface copy avoids long dashes and shouting headings', () => {
+  for (const [locale, copy] of Object.entries(translations)) {
+    assert.doesNotMatch(JSON.stringify(copy), /[\u2013\u2014]/u, locale);
+    const headings = [
+      copy.home.bioTitle,
+      copy.home.skillsTitle,
+      copy.home.projectsTitle,
+      copy.toolsPage.title,
+      copy.toolsPage.catalogTitle,
+      copy.stats.title,
+      copy.stats.updatesTitle,
+      copy.notFound,
+    ];
+    for (const heading of headings) {
+      const letters = heading.replace(/\{[^}]+\}|[^\p{L}]/gu, '');
+      if (letters.length > 4) {
+        assert.notEqual(
+          letters,
+          letters.toUpperCase(),
+          `${locale}: ${heading}`,
+        );
+      }
+    }
+  }
+});
+
 test('locale negotiation uses quality weights rather than header order', () => {
   assert.equal(getLocaleFromAcceptLanguage('ru;q=0.2,en;q=0.9'), 'en');
   assert.equal(getLocaleFromAcceptLanguage('en;q=0.2,ru;q=0.9'), 'ru');

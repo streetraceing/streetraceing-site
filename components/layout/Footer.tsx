@@ -14,20 +14,20 @@ export function Footer() {
   const { copy, locale } = useLocale();
 
   return (
-    <footer className="relative overflow-hidden border-t bg-background/75 backdrop-blur">
-      <Container className="relative flex flex-col justify-between gap-6 px-0 py-4 sm:px-0 md:flex-row md:px-6 md:py-8 lg:px-8">
-        <div className="flex flex-col items-center gap-4 md:items-start">
+    <footer className="relative border-t border-border bg-background">
+      <Container className="flex flex-col justify-between gap-6 py-6 md:flex-row md:py-8">
+        <div className="flex flex-col items-start gap-3">
           <Typography.Paragraph className="text-left text-sm text-muted">
             ©{' '}
             <NextLink
               href="/"
-              className={cn(linkSlots.base(), 'italic no-underline')}
+              className={cn(linkSlots.base(), 'font-medium no-underline')}
             >
               {siteConfig.name}
             </NextLink>
           </Typography.Paragraph>
 
-          <div className="flex flex-wrap justify-center gap-4 text-sm md:justify-start">
+          <div className="flex flex-wrap gap-x-4 gap-y-2 text-sm">
             {footerConfig.links.map((link) => {
               const href = normalizeInternalAnchorHref(link.href);
 
@@ -37,10 +37,12 @@ export function Footer() {
                   href={href}
                   className={cn(
                     linkSlots.base(),
-                    'no-underline hover:text-accent',
+                    'inline-flex items-center gap-1.5 no-underline hover:text-accent',
                   )}
                 >
-                  {link.icon ? <link.icon className="mr-1 size-4" /> : null}
+                  {link.icon ? (
+                    <link.icon className="size-4" aria-hidden="true" />
+                  ) : null}
                   {link.label}
                 </NextLink>
               );
@@ -50,14 +52,10 @@ export function Footer() {
 
         <Separator className="bg-border md:hidden" />
 
-        <div className="mx-0 flex min-w-0 flex-col justify-between px-4 md:max-w-[50%] md:px-0 md:text-right">
-          <span className="mx-auto whitespace-nowrap font-petit-formal md:mx-[unset]">
-            {copy.footer.slogan}
-          </span>
+        <div className="flex min-w-0 flex-col gap-2 md:max-w-md md:text-right">
+          <span className="font-petit-formal">{copy.footer.slogan}</span>
 
-          <Separator className="mx-auto my-2 w-1/8 md:mx-unset md:w-full" />
-
-          <Typography.Paragraph className="mx-auto flex line-clamp-7 wrap-break-word text-center md:mx-[unset] md:text-right">
+          <Typography.Paragraph className="wrap-break-word text-sm text-muted">
             {getText(footerPhrases, locale)}
           </Typography.Paragraph>
         </div>

@@ -185,7 +185,7 @@ export function TempChatCreate() {
           </Typography.Heading>
 
           {history.length === 0 ? (
-            <div className="rounded-xl border bg-surface-secondary/45 px-4 py-3 text-sm text-muted">
+            <div className="rounded-lg border border-border bg-surface px-4 py-3 text-sm text-muted">
               {strings.myChatsEmpty}
             </div>
           ) : (
@@ -194,7 +194,7 @@ export function TempChatCreate() {
                 <li key={entry.code}>
                   <Link
                     href={`/tools/chat/${entry.code}`}
-                    className="group flex items-center justify-between gap-3 rounded-xl border bg-surface-secondary/45 px-4 py-3 no-underline transition-colors hover:bg-surface-tertiary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                    className="group flex items-center justify-between gap-3 rounded-lg border border-border bg-surface px-4 py-3 no-underline transition-colors hover:bg-surface-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                   >
                     <span className="flex min-w-0 flex-col gap-0.5">
                       <span className="truncate text-sm font-medium">
@@ -207,7 +207,7 @@ export function TempChatCreate() {
                         )}
                       </span>
                     </span>
-                    <ArrowUpRight className="size-4 shrink-0 text-muted transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                    <ArrowUpRight className="size-4 shrink-0 text-muted" />
                   </Link>
                 </li>
               ))}

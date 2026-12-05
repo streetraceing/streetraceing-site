@@ -61,7 +61,7 @@ export function SeasonalDecorations() {
         <span
           key={`${spot.left}-${spot.top}`}
           aria-hidden="true"
-          className={`pointer-events-none absolute ${spot.size} ${seasonTones[season]} opacity-25 motion-reduce:hidden`}
+          className={`pointer-events-none absolute ${spot.size} ${seasonTones[season]} opacity-10 motion-reduce:hidden`}
           style={{
             left: spot.left,
             top: spot.top,

@@ -71,7 +71,7 @@ export function SkillsBarChart() {
     <Card
       variant="default"
       aria-labelledby="skills-chart-heading"
-      className="dark:bg-default/20"
+      className="min-w-0 border border-border shadow-none"
     >
       <Card.Header>
         <Card.Title id="skills-chart-heading">
@@ -82,9 +82,9 @@ export function SkillsBarChart() {
         </Card.Description>
       </Card.Header>
 
-      <Card.Content className="grid gap-6 md:grid-cols-[minmax(0,16rem)_minmax(0,1fr)] md:items-center">
+      <Card.Content className="grid gap-6 md:grid-cols-[minmax(0,16rem)_minmax(0,1fr)] md:items-center xl:grid-cols-1">
         <div
-          className="relative mx-auto aspect-square w-full max-w-64"
+          className="relative mx-auto aspect-square w-full max-w-52"
           role="img"
           aria-label={copy.stats.skillsChartTitle}
           aria-describedby={`${descriptionId} ${summaryId}`}
@@ -186,7 +186,7 @@ export function SkillsBarChart() {
                   className={`size-3 shrink-0 rounded-full ${dotToneClasses[direction.color]}`}
                   aria-hidden="true"
                 />
-                <span className="min-w-0 flex-1 truncate text-left text-sm font-medium">
+                <span className="min-w-0 flex-1 wrap-break-word text-left text-sm font-medium">
                   {label}
                 </span>
                 <Chip size="sm" variant="secondary">

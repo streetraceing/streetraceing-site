@@ -122,13 +122,13 @@ function GitHubCommitHistoryContent({
   return (
     <Card
       variant="default"
-      className="min-w-0 dark:bg-default/20"
+      className="min-w-0 border border-border shadow-none"
       aria-labelledby="github-history-heading"
     >
       <Card.Header className="gap-3 sm:flex-row sm:items-start sm:justify-between border-b pb-3">
         <div className="flex min-w-0 items-start gap-3">
           <span
-            className="grid size-10 shrink-0 place-items-center rounded-xl bg-default shadow-sm"
+            className="grid size-10 shrink-0 place-items-center rounded-lg bg-default"
             aria-hidden="true"
           >
             <FaGithub className="size-5" />
@@ -174,7 +174,7 @@ function GitHubCommitHistoryContent({
                     <GitCommitHorizontal className="size-4" />
                   </span>
                   <span className="min-w-0 flex-1">
-                    <span className="line-clamp-2 wrap-break-word text-sm font-medium transition-colors">
+                    <span className="wrap-break-word text-sm font-medium">
                       {commit.message}
                     </span>
                     <span className="mt-1.5 flex flex-wrap items-center gap-2 text-xs text-muted">

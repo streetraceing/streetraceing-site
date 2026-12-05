@@ -50,10 +50,7 @@ export function SkillsShowcase() {
   const [isExpanded, setIsExpanded] = useState(false);
 
   return (
-    <section
-      className="flex select-none flex-col gap-4 border-t pt-4"
-      aria-labelledby="skills-heading"
-    >
+    <section className="flex flex-col gap-4" aria-labelledby="skills-heading">
       <div className="flex flex-col gap-1">
         <Typography.Heading id="skills-heading" level={2}>
           {copy.home.skillsTitle}
@@ -84,7 +81,7 @@ export function SkillsShowcase() {
       <div
         id="skills-showcase-content"
         className={cn(
-          'gap-5 lg:grid-cols-2',
+          'gap-x-6 gap-y-5 lg:grid-cols-2',
           isExpanded ? 'grid' : 'hidden md:grid',
         )}
       >
@@ -101,7 +98,7 @@ export function SkillsShowcase() {
                 {getText(group.label, locale)}
               </Chip>
 
-              <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
+              <ul className="grid grid-cols-2 gap-2 lg:grid-cols-3">
                 {group.skills.map((skill) => {
                   const Icon = skill.icon;
 
@@ -110,12 +107,12 @@ export function SkillsShowcase() {
                       <Card
                         variant="secondary"
                         className={cn(
-                          'min-w-0 border-0 transition-colors',
+                          'min-w-0 border-0 shadow-none',
                           styles.card,
                         )}
                         title={skill.label}
                       >
-                        <Card.Content className="flex-row items-center gap-2">
+                        <Card.Content className="flex-row items-center gap-2 p-2">
                           <span
                             className={cn(
                               'flex size-6 shrink-0 items-center justify-center rounded-lg',
@@ -125,7 +122,7 @@ export function SkillsShowcase() {
                           >
                             <Icon className="size-5" />
                           </span>
-                          <span className="truncate text-sm font-medium">
+                          <span className="min-w-0 wrap-break-word text-sm font-medium">
                             {skill.label}
                           </span>
                         </Card.Content>

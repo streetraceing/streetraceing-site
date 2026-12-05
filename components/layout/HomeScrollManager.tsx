@@ -10,8 +10,13 @@ function scrollToHashTarget() {
     return;
   }
 
-  const target = document.getElementById(decodeURIComponent(hash.slice(1)));
-  target?.scrollIntoView({ block: 'start' });
+  let id = hash.slice(1);
+  try {
+    id = decodeURIComponent(id);
+  } catch {
+    // A malformed URL fragment should not break navigation.
+  }
+  document.getElementById(id)?.scrollIntoView({ block: 'start' });
 }
 
 export function HomeScrollManager() {

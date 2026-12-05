@@ -83,6 +83,14 @@ API endpoints use `getRequestLocale(request)`. Any new user-facing API error mus
 
 Dev Notes are authored Markdown. Keep the original author text; do not machine-translate it in the UI.
 
+## UI copy and visual review
+
+- Use sentence case for headings and controls, including English. Keep established names, acronyms, identifiers, and technical notation intact.
+- Prefer short, specific labels and error messages. Use a normal hyphen when punctuation is needed; avoid en and em dashes in authored interface copy.
+- Remove redundant eyebrow labels, marketing filler, repeated calls to action, decorative chips, oversized headings, and unnecessary gradients or glows. Keep the existing personal voice and meaningful visual identity.
+- Prefer a single clear navigation path, consistent surfaces, readable text, visible focus, and layouts that wrap on small screens. Preserve user-facing functionality and RU/EN parity.
+- Apply these rules to authored interface copy, not user messages, code, Markdown documents, output values, or other stored content. Never rewrite those automatically.
+
 ## Adding content
 
 - Add a project or generic tool in `mainPageConfig` in `utils/config.ts` and provide both locales for every `LocalizedText` field.

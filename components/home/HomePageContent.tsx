@@ -1,6 +1,7 @@
 'use client';
 
 import { useLocale } from '@/app/providers';
+import { ProjectsSection } from '@/components/home/ProjectsSection';
 import { SkillsShowcase } from '@/components/home/SkillsShowcase';
 import { Container } from '@/components/layout/Container';
 import { Footer } from '@/components/layout/Footer';
@@ -16,13 +17,6 @@ import type {
 } from '@/components/stats/types';
 import { siteConfig } from '@/utils/config';
 import { Typography } from '@heroui/react';
-import dynamic from 'next/dynamic';
-
-const ProjectsSection = dynamic(() =>
-  import('@/components/home/ProjectsSection').then(
-    (module) => module.ProjectsSection,
-  ),
-);
 
 export function HomePageContent({
   initialFeed,
@@ -38,25 +32,30 @@ export function HomePageContent({
   return (
     <Page header={<Header />} footer={<Footer />}>
       <HomeScrollManager />
-      <Container className="flex flex-col gap-4 py-4">
-        <Typography.Heading level={1} className="sr-only">
-          {siteConfig.name}
-        </Typography.Heading>
-        <Typography.Paragraph>{copy.home.intro}</Typography.Paragraph>
-
-        <section
-          id="bio"
-          className="scroll-mt-16 flex flex-col gap-4 border-t pt-4"
-        >
-          <Typography.Heading level={2}>
-            {copy.home.bioTitle}
-          </Typography.Heading>
-
-          <div className="grid gap-5 lg:grid-cols-[12rem_minmax(0,1fr)] lg:items-start">
+      <Container className="flex flex-col gap-8 py-8 sm:gap-12 sm:py-12">
+        <section id="bio" className="scroll-mt-20 flex flex-col gap-8">
+          <div className="grid gap-6 sm:grid-cols-[auto_minmax(0,1fr)] sm:items-start sm:gap-8">
             <ProfileAvatar />
-            <div className="flex min-w-0 flex-col gap-3">
+            <div className="flex min-w-0 max-w-3xl flex-col gap-3">
+              <div className="flex flex-col gap-1">
+                <Typography.Heading
+                  level={1}
+                  className="text-3xl font-semibold sm:text-4xl"
+                >
+                  {siteConfig.name}
+                </Typography.Heading>
+                <Typography.Paragraph className="text-muted">
+                  {copy.home.intro}
+                </Typography.Paragraph>
+              </div>
+              <Typography.Heading level={2} className="sr-only">
+                {copy.home.bioTitle}
+              </Typography.Heading>
               {copy.home.bio.map((paragraph) => (
-                <Typography.Paragraph key={paragraph}>
+                <Typography.Paragraph
+                  key={paragraph}
+                  className="leading-relaxed"
+                >
                   {paragraph}
                 </Typography.Paragraph>
               ))}
@@ -66,12 +65,12 @@ export function HomePageContent({
           <SkillsShowcase />
         </section>
 
+        <ProjectsSection />
         <StatsSection githubCommitFeed={githubCommitFeed} />
         <NewsSection
           initialFeed={initialFeed}
           initialFeedLoaded={initialFeedLoaded}
         />
-        <ProjectsSection />
       </Container>
     </Page>
   );
