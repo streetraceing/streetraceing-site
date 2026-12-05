@@ -100,7 +100,14 @@ export type ProjectConfig = {
 
 export type ToolStatus = 'available' | 'planned';
 export type ToolCategory =
-  'developer' | 'data' | 'text' | 'security' | 'time-design';
+  | 'communication'
+  | 'developer'
+  | 'data'
+  | 'encoding'
+  | 'text'
+  | 'security'
+  | 'time'
+  | 'design';
 export type GenericToolComponent =
   | 'json-viewer'
   | 'uuid-generator'
@@ -448,7 +455,7 @@ export const mainPageConfig: MainPageConfig = {
   tools: [
     {
       slug: 'tiny-url',
-      category: 'data',
+      category: 'communication',
       featured: true,
       name: text('Короткие ссылки и данные', 'Short links and data'),
       description: text(
@@ -465,7 +472,7 @@ export const mainPageConfig: MainPageConfig = {
     },
     {
       slug: 'temp-chat',
-      category: 'data',
+      category: 'communication',
       name: text('Временный чат', 'Temporary chat'),
       description: text(
         'Чат по ссылке с автоудалением, паролем и обменом файлами до 20 МБ.',
@@ -550,7 +557,7 @@ export const mainPageConfig: MainPageConfig = {
     },
     {
       slug: 'base64',
-      category: 'developer',
+      category: 'encoding',
       component: 'base64',
       name: text('Base64', 'Base64'),
       description: text(
@@ -567,7 +574,7 @@ export const mainPageConfig: MainPageConfig = {
     },
     {
       slug: 'base-converter',
-      category: 'developer',
+      category: 'encoding',
       component: 'base-converter',
       name: text('Конвертер систем счисления', 'Number base converter'),
       description: text(
@@ -584,7 +591,7 @@ export const mainPageConfig: MainPageConfig = {
     },
     {
       slug: 'url-codec',
-      category: 'developer',
+      category: 'encoding',
       component: 'url-codec',
       name: text('Кодирование URL', 'URL encode/decode'),
       description: text(
@@ -704,7 +711,7 @@ export const mainPageConfig: MainPageConfig = {
     },
     {
       slug: 'timestamp-converter',
-      category: 'time-design',
+      category: 'time',
       component: 'timestamp-converter',
       name: text('Конвертер времени', 'Timestamp converter'),
       description: text(
@@ -755,7 +762,7 @@ export const mainPageConfig: MainPageConfig = {
     },
     {
       slug: 'color-contrast',
-      category: 'time-design',
+      category: 'design',
       component: 'color-contrast',
       name: text('Контраст цветов', 'Color contrast'),
       description: text(
@@ -772,7 +779,7 @@ export const mainPageConfig: MainPageConfig = {
     },
     {
       slug: 'color-converter',
-      category: 'time-design',
+      category: 'design',
       component: 'color-converter',
       name: text('Конвертер цветов', 'Color converter'),
       description: text(
@@ -789,7 +796,7 @@ export const mainPageConfig: MainPageConfig = {
     },
     {
       slug: 'cron-builder',
-      category: 'time-design',
+      category: 'time',
       component: 'cron-builder',
       name: text('Конструктор Cron', 'Cron builder'),
       description: text(

@@ -18,7 +18,7 @@ export function ProjectProgress({ value }: ProjectProgressProps) {
       size="sm"
       valueLabel={`${value}%`}
       aria-label={`${copy.project.readiness}: ${value}%`}
-      className="gap-2"
+      className="w-full gap-2"
     >
       <div className="flex items-center justify-between gap-3 text-xs text-muted">
         <Label>{copy.project.readiness}</Label>

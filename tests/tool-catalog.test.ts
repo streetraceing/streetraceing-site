@@ -2,6 +2,8 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 
 import { mainPageConfig } from '../utils/config';
+import { translations } from '../utils/i18n';
+import { toolCategoryStyles } from '../components/tools/tool-category-style';
 import {
   availableTools,
   featuredTools,
@@ -54,4 +56,19 @@ test('featured tools are an available curated subset', () => {
     ),
     true,
   );
+});
+
+test('all tool categories have tools, localized labels and a distinct palette', () => {
+  assert.equal(
+    new Set(Object.values(toolCategoryStyles)).size,
+    toolCategories.length,
+  );
+  for (const category of toolCategories) {
+    assert.ok(availableTools.some((tool) => tool.category === category));
+    assert.ok(translations.ru.toolsPage.categories[category].trim());
+    assert.ok(translations.en.toolsPage.categories[category].trim());
+    assert.ok(toolCategoryStyles[category]);
+  }
+  assert.equal(getToolBySlug('temp-chat')?.category, 'communication');
+  assert.equal(getToolBySlug('tiny-url')?.category, 'communication');
 });

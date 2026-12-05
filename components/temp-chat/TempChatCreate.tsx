@@ -101,83 +101,88 @@ export function TempChatCreate() {
       }
       icon={<MessagesSquare className="size-6" />}
     >
-      <div className="flex flex-col gap-4">
-        <Form
-          className="flex flex-col gap-4"
-          onSubmit={(event) => void create(event)}
-        >
-          <TextField
-            fullWidth
-            name="temp-chat-title"
-            value={title}
-            onChange={setTitle}
-            validate={(value) =>
-              value.trim().length > 0 ? null : strings.titleRequired
-            }
-            isRequired
+      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-start">
+        <div className="flex min-w-0 flex-col gap-4">
+          <Form
+            className="flex flex-col gap-4"
+            onSubmit={(event) => void create(event)}
           >
-            <Label>{strings.titleLabel}</Label>
-            <Input variant="secondary" placeholder={strings.titlePlaceholder} />
-          </TextField>
-
-          <Select
-            value={String(ttlHours)}
-            variant="secondary"
-            onChange={(value) => {
-              const parsed = Number(value);
-
-              if (isTempChatTtlHours(parsed)) {
-                setTtlHours(parsed);
+            <TextField
+              fullWidth
+              name="temp-chat-title"
+              value={title}
+              onChange={setTitle}
+              validate={(value) =>
+                value.trim().length > 0 ? null : strings.titleRequired
               }
-            }}
-          >
-            <Label>{strings.ttlLabel}</Label>
-            <Select.Trigger>
-              <Select.Value />
-              <Select.Indicator />
-            </Select.Trigger>
-            <Select.Popover>
-              <ListBox>
-                {TEMP_CHAT_TTL_HOURS.map((hours) => (
-                  <ListBox.Item
-                    key={hours}
-                    id={String(hours)}
-                    textValue={strings.ttlOptions[hours]}
-                  >
-                    {strings.ttlOptions[hours]}
-                    <ListBox.ItemIndicator />
-                  </ListBox.Item>
-                ))}
-              </ListBox>
-            </Select.Popover>
-          </Select>
+              isRequired
+            >
+              <Label>{strings.titleLabel}</Label>
+              <Input
+                variant="secondary"
+                placeholder={strings.titlePlaceholder}
+              />
+            </TextField>
 
-          <TextField
-            fullWidth
-            name="temp-chat-password"
-            value={password}
-            onChange={setPassword}
-          >
-            <Label>{strings.passwordLabel}</Label>
-            <Input
-              type="password"
+            <Select
+              value={String(ttlHours)}
               variant="secondary"
-              autoComplete="new-password"
-            />
-            <Description>{strings.passwordHint}</Description>
-          </TextField>
+              onChange={(value) => {
+                const parsed = Number(value);
 
-          <Button type="submit" isPending={isPending} className="self-start">
-            {strings.create}
-          </Button>
-        </Form>
+                if (isTempChatTtlHours(parsed)) {
+                  setTtlHours(parsed);
+                }
+              }}
+            >
+              <Label>{strings.ttlLabel}</Label>
+              <Select.Trigger>
+                <Select.Value />
+                <Select.Indicator />
+              </Select.Trigger>
+              <Select.Popover>
+                <ListBox>
+                  {TEMP_CHAT_TTL_HOURS.map((hours) => (
+                    <ListBox.Item
+                      key={hours}
+                      id={String(hours)}
+                      textValue={strings.ttlOptions[hours]}
+                    >
+                      {strings.ttlOptions[hours]}
+                      <ListBox.ItemIndicator />
+                    </ListBox.Item>
+                  ))}
+                </ListBox>
+              </Select.Popover>
+            </Select>
 
-        {error ? (
-          <ErrorAlert title={strings.createFailed} message={error} />
-        ) : null}
+            <TextField
+              fullWidth
+              name="temp-chat-password"
+              value={password}
+              onChange={setPassword}
+            >
+              <Label>{strings.passwordLabel}</Label>
+              <Input
+                type="password"
+                variant="secondary"
+                autoComplete="new-password"
+              />
+              <Description>{strings.passwordHint}</Description>
+            </TextField>
+
+            <Button type="submit" isPending={isPending} className="self-start">
+              {strings.create}
+            </Button>
+          </Form>
+
+          {error ? (
+            <ErrorAlert title={strings.createFailed} message={error} />
+          ) : null}
+        </div>
 
         <section
-          className="flex flex-col gap-3"
+          className="flex min-w-0 flex-col gap-3 lg:border-l lg:border-border lg:pl-6"
           aria-labelledby="temp-chat-history-heading"
         >
           <Typography.Heading id="temp-chat-history-heading" level={2}>
@@ -196,7 +201,13 @@ export function TempChatCreate() {
                     href={`/tools/chat/${entry.code}`}
                     className="group flex items-center justify-between gap-3 rounded-lg border border-border bg-surface px-4 py-3 no-underline transition-colors hover:bg-surface-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                   >
-                    <span className="flex min-w-0 flex-col gap-0.5">
+                    <span
+                      className="grid size-10 shrink-0 place-items-center rounded-full bg-accent/10 text-accent"
+                      aria-hidden="true"
+                    >
+                      <MessagesSquare className="size-5" />
+                    </span>
+                    <span className="flex min-w-0 flex-1 flex-col gap-0.5">
                       <span className="truncate text-sm font-medium">
                         {entry.title}
                       </span>

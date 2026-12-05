@@ -8,10 +8,21 @@ import { getText } from '@/utils/i18n';
 import { normalizeInternalAnchorHref } from '@/utils/links';
 import { cn, linkVariants, Separator, Typography } from '@heroui/react';
 import NextLink from 'next/link';
+import { useSyncExternalStore } from 'react';
+
+const quoteIndex = Math.floor(Math.random() * footerPhrases.length);
+const subscribe = () => () => {};
+const getQuoteIndex = () => quoteIndex;
+const getServerQuoteIndex = () => 0;
 
 export function Footer() {
   const linkSlots = linkVariants();
   const { copy, locale } = useLocale();
+  const selectedQuote = useSyncExternalStore(
+    subscribe,
+    getQuoteIndex,
+    getServerQuoteIndex,
+  );
 
   return (
     <footer className="relative border-t border-border bg-background">
@@ -53,11 +64,13 @@ export function Footer() {
         <Separator className="bg-border md:hidden" />
 
         <div className="flex min-w-0 flex-col gap-2 md:max-w-md md:text-right">
-          <span className="font-petit-formal">{copy.footer.slogan}</span>
+          <span className="font-petit-formal text-xl sm:text-2xl">
+            {copy.footer.slogan}
+          </span>
 
-          <Typography.Paragraph className="wrap-break-word text-sm text-muted">
-            {getText(footerPhrases, locale)}
-          </Typography.Paragraph>
+          <blockquote className="wrap-break-word text-base leading-relaxed text-foreground/80 sm:text-lg">
+            {getText(footerPhrases[selectedQuote], locale)}
+          </blockquote>
         </div>
       </Container>
     </footer>

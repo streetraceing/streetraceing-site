@@ -1,6 +1,7 @@
 'use client';
 
 import { useLocale } from '@/app/providers';
+import { toolCategoryStyles } from '@/components/tools/tool-category-style';
 import type { ToolConfig } from '@/utils/config';
 import { getText } from '@/utils/i18n';
 import { getToolHref } from '@/utils/tool-catalog';
@@ -14,7 +15,8 @@ type ToolCardProps = {
 };
 
 export function ToolCard({ tool, featured = false }: ToolCardProps) {
-  const { locale } = useLocale();
+  const { copy, locale } = useLocale();
+  const categoryStyle = toolCategoryStyles[tool.category];
   const title = getText(tool.name, locale);
   const card = (
     <Card
@@ -27,7 +29,12 @@ export function ToolCard({ tool, featured = false }: ToolCardProps) {
       <Card.Header className="gap-4">
         <div className="flex items-start gap-3">
           {tool.icon ? (
-            <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-default">
+            <span
+              className={cn(
+                'grid size-10 shrink-0 place-items-center rounded-lg',
+                categoryStyle,
+              )}
+            >
               <tool.icon className="size-5" aria-hidden="true" />
             </span>
           ) : null}
@@ -47,7 +54,15 @@ export function ToolCard({ tool, featured = false }: ToolCardProps) {
           )}
         </div>
       </Card.Header>
-      <Card.Content className="mt-auto">
+      <Card.Content className="mt-auto flex flex-col gap-2">
+        <span
+          className={cn(
+            'self-start rounded-md px-2 py-0.5 text-xs font-medium',
+            categoryStyle,
+          )}
+        >
+          {copy.toolsPage.categories[tool.category]}
+        </span>
         <p className="wrap-break-word text-sm text-muted">
           {tool.tags.map((tag) => getText(tag, locale)).join(' · ')}
         </p>

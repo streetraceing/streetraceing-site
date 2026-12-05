@@ -16,6 +16,7 @@ type ToolPageFrameProps = {
   description: string;
   icon?: ReactNode;
   children: ReactNode;
+  compact?: boolean;
 };
 
 export function ToolPageFrame({
@@ -23,12 +24,15 @@ export function ToolPageFrame({
   description,
   icon,
   children,
+  compact = false,
 }: ToolPageFrameProps) {
   const { copy } = useLocale();
 
   return (
     <Page header={<Header />} footer={<Footer />}>
-      <Container className="flex max-w-6xl flex-col gap-4 py-6 sm:py-10">
+      <Container
+        className={`flex max-w-6xl flex-col gap-4 ${compact ? 'py-3 sm:py-4' : 'py-6 sm:py-10'}`}
+      >
         <Link
           href="/tools"
           className="button button--tertiary button--md self-start"
@@ -52,7 +56,9 @@ export function ToolPageFrame({
               </div>
             </div>
           </Card.Header>
-          <Card.Content className="min-w-0 py-4 sm:py-6">
+          <Card.Content
+            className={`min-w-0 ${compact ? 'py-0' : 'py-4 sm:py-6'}`}
+          >
             {children}
           </Card.Content>
         </Card>

@@ -26,7 +26,7 @@ export function StatsSection({
         </Typography.Paragraph>
       </div>
 
-      <div className="grid items-start gap-4 xl:grid-cols-2">
+      <div className="grid items-stretch gap-4 lg:grid-cols-2">
         <SkillsBarChart />
         <GitHubCommitHistory feed={githubCommitFeed} />
       </div>

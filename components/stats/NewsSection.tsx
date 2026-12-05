@@ -371,11 +371,6 @@ export function NewsSection({
             {strings.updatesDescription}
           </Typography.Paragraph>
         </div>
-        {pagination && (
-          <p className="text-sm text-muted">
-            {strings.total.replace('{count}', String(pagination.total))}
-          </p>
-        )}
       </div>
 
       {session?.authenticated && (
@@ -437,7 +432,7 @@ export function NewsSection({
               }
             }}
           >
-            <Label>{strings.updatesFilter}</Label>
+            <Label className="sr-only">{strings.updatesFilter}</Label>
             <Select.Trigger>
               <Select.Value />
               <Select.Indicator />
@@ -484,7 +479,7 @@ export function NewsSection({
               }
             }}
           >
-            <Label>{strings.sort}</Label>
+            <Label className="sr-only">{strings.sort}</Label>
             <Select.Trigger>
               <Select.Value />
               <Select.Indicator />

@@ -23,7 +23,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
       href={getProjectHref(project)}
       className="group block h-full rounded-2xl text-left no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
     >
-      <Card className="h-full min-w-0 border border-border shadow-none transition-colors group-hover:bg-surface-secondary group-focus-visible:bg-surface-secondary">
+      <Card className="flex h-full min-w-0 flex-col border border-border shadow-none transition-colors group-hover:bg-surface-secondary group-focus-visible:bg-surface-secondary">
         <Card.Header className="gap-3">
           <div className="flex items-start gap-3">
             {project.icon && (
@@ -49,15 +49,17 @@ export function ProjectCard({ project }: ProjectCardProps) {
           </div>
           <ProjectStatusChips statuses={project.status} />
         </Card.Header>
-        <Card.Content className="mt-auto flex flex-col gap-3">
+        <Card.Content className="flex-none">
           <p className="wrap-break-word text-sm text-muted">
             {project.technologies.slice(0, 3).join(' · ')}
             {project.technologies.length > 3
               ? ` +${project.technologies.length - 3}`
               : ''}
           </p>
-          <ProjectProgress value={project.progress} />
         </Card.Content>
+        <Card.Footer className="mt-auto block w-full pt-4">
+          <ProjectProgress value={project.progress} />
+        </Card.Footer>
       </Card>
     </Link>
   );

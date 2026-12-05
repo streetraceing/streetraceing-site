@@ -7,9 +7,9 @@ function assertAssignable(
   sample: unknown,
   rootName = 'Root',
   declaredName = rootName,
+  file = ts.sys.resolvePath('__virtual_json_sample__.ts'),
 ) {
   const declarations = jsonToTypeScript(sample, rootName);
-  const file = ts.sys.resolvePath('__virtual_json_sample__.ts');
   const text = `${declarations}\nconst sample: ${declaredName} = ${JSON.stringify(sample)};\nvoid sample;`;
   const options: ts.CompilerOptions = {
     strict: true,
@@ -19,6 +19,10 @@ function assertAssignable(
     target: ts.ScriptTarget.ESNext,
   };
   const host = ts.createCompilerHost(options);
+  // The compiler normalizes Windows separators before requesting source files.
+  const canonicalPath = (name: string) =>
+    host.getCanonicalFileName(name.replace(/\\/g, '/'));
+  const virtualPath = canonicalPath(file);
   const original = host.getSourceFile.bind(host);
   host.getSourceFile = (
     name,
@@ -26,8 +30,8 @@ function assertAssignable(
     onError,
     shouldCreateNewSourceFile,
   ) =>
-    name === file
-      ? ts.createSourceFile(file, text, languageVersion, true)
+    canonicalPath(name) === virtualPath
+      ? ts.createSourceFile(name, text, languageVersion, true)
       : original(name, languageVersion, onError, shouldCreateNewSourceFile);
   const program = ts.createProgram([file], options, host);
   const diagnostics = ts.getPreEmitDiagnostics(program);
@@ -42,6 +46,15 @@ function assertAssignable(
   );
   return declarations;
 }
+
+test('virtual source lookup accepts Windows path separators', () => {
+  assertAssignable(
+    { value: 1 },
+    'Root',
+    'Root',
+    'C:\\virtual\\__virtual_json_sample__.ts',
+  );
+});
 
 test('heterogeneous object arrays keep every structural variant assignable', () => {
   const output = assertAssignable([{ a: 1 }, { a: 'x', b: true }, { c: null }]);

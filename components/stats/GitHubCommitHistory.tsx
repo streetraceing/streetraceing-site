@@ -122,7 +122,7 @@ function GitHubCommitHistoryContent({
   return (
     <Card
       variant="default"
-      className="min-w-0 border border-border shadow-none"
+      className="flex h-full min-w-0 flex-col border border-border shadow-none"
       aria-labelledby="github-history-heading"
     >
       <Card.Header className="gap-3 sm:flex-row sm:items-start sm:justify-between border-b pb-3">
@@ -155,7 +155,7 @@ function GitHubCommitHistoryContent({
         </NextLink>
       </Card.Header>
 
-      <Card.Content className="min-w-0 overflow-hidden">
+      <Card.Content className="min-w-0 flex-1 overflow-hidden">
         {currentFeed.commits.length > 0 ? (
           <ol className="md:max-h-96 max-h-60 min-w-0 overflow-y-auto overflow-x-hidden pr-1">
             {currentFeed.commits.map((commit, index) => (

@@ -5,7 +5,7 @@ import { MediaGallery } from '@/components/media/MediaGallery';
 import { useTransientValue } from '@/components/hooks/useTransientValue';
 import { ErrorAlert } from '@/components/tools/ErrorAlert';
 import { ToolPageFrame } from '@/components/tools/ToolPageFrame';
-import { Button } from '@/components/ui/Button';
+import { Button, ButtonRipple } from '@/components/ui/Button';
 import { getJsonError, isJsonObject, readJsonResponse } from '@/utils/json';
 import { getLocaleTag } from '@/utils/i18n';
 import {
@@ -50,6 +50,7 @@ import { useRouter } from 'next/navigation';
 import {
   type ChangeEvent,
   type FormEvent,
+  Fragment,
   useCallback,
   useEffect,
   useRef,
@@ -191,17 +192,25 @@ function ChatMessageRow({
   });
 
   return (
-    <li className="group flex items-start gap-2.5">
+    <li
+      className={`group flex items-end gap-2 ${isOwn ? 'flex-row-reverse' : ''}`}
+    >
       <span
         aria-hidden="true"
-        className={`grid size-9 shrink-0 place-items-center rounded-full text-xs font-semibold ${tone.avatar} ${tone.name}`}
+        className={`grid size-8 shrink-0 place-items-center rounded-full text-xs font-semibold ${tone.avatar} ${tone.name}`}
       >
         {getTempChatInitials(message.authorName)}
       </span>
 
-      <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-        <div className="flex items-center justify-between gap-2">
-          <span className={`text-xs font-semibold ${tone.name}`}>
+      <div
+        className={`flex min-w-0 max-w-[calc(100%_-_2.5rem)] flex-col gap-0.5 sm:max-w-[78%] ${isOwn ? 'items-end' : 'items-start'}`}
+      >
+        <div
+          className={`flex max-w-full items-center gap-2 ${isOwn ? 'flex-row-reverse' : ''}`}
+        >
+          <span
+            className={`min-w-0 wrap-break-word text-xs font-semibold ${isOwn ? 'text-right text-accent' : tone.name}`}
+          >
             {isOwn ? labels.you : message.authorName}
             <span className="font-normal text-muted">
               {' · '}
@@ -213,8 +222,9 @@ function ChatMessageRow({
           <Dropdown>
             <Dropdown.Trigger
               aria-label={labels.messageActions}
-              className="button button--icon-only button--sm button--tertiary flex opacity-0 group-hover:opacity-100 focus-visible:opacity-100"
+              className="button button--icon-only button--sm button--tertiary flex shrink-0 text-muted"
             >
+              <ButtonRipple />
               <Ellipsis className="size-4" />
             </Dropdown.Trigger>
             <Dropdown.Popover placement="bottom end">
@@ -254,7 +264,7 @@ function ChatMessageRow({
         </div>
 
         {isEditing ? (
-          <div className="flex flex-col gap-2 rounded-xl bg-surface-tertiary px-3.5 py-2.5">
+          <div className="flex w-full min-w-0 flex-col gap-2 rounded-xl bg-surface-tertiary px-3.5 py-2.5 sm:min-w-72">
             <TextArea
               aria-label={labels.editMessage}
               rows={3}
@@ -274,7 +284,7 @@ function ChatMessageRow({
           </div>
         ) : (
           <div
-            className={`flex max-w-[85%] flex-col gap-2 rounded-2xl rounded-tl-sm px-3.5 py-2.5 ${tone.bubble}`}
+            className={`flex max-w-full min-w-0 flex-col gap-2 rounded-2xl px-3.5 py-2.5 ${isOwn ? 'rounded-br-sm bg-accent/15' : 'rounded-bl-sm bg-surface-secondary'}`}
           >
             {message.content ? (
               <Typography.Paragraph
@@ -295,6 +305,7 @@ function ChatMessageRow({
                       className="overflow-hidden rounded-xl border-0 p-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                       onClick={() => onOpenImage(attachment)}
                     >
+                      <ButtonRipple />
                       {/* eslint-disable-next-line @next/next/no-img-element -- the preview comes straight from the CDN url. */}
                       <img
                         src={attachment.previewUrl ?? attachment.url}
@@ -309,6 +320,7 @@ function ChatMessageRow({
                       type="button"
                       size="sm"
                       variant="tertiary"
+                      className="h-auto max-w-full whitespace-normal text-left"
                       onPress={() => onDownload(attachment)}
                     >
                       <Download className="size-4" />
@@ -357,6 +369,7 @@ export function TempChatRoom({ code }: { code: string }) {
   const linkCopied = useTransientValue<string>();
   const copyFeedback = useTransientValue<string>();
   const listRef = useRef<HTMLDivElement>(null);
+  const stickToBottomRef = useRef(true);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const tokenRef = useRef<string | undefined>(undefined);
   const sendInFlightRef = useRef(false);
@@ -376,6 +389,7 @@ export function TempChatRoom({ code }: { code: string }) {
       sessionRevisionRef.current += 1;
       invalidateRead();
       setMemberId(undefined);
+      stickToBottomRef.current = true;
       setMessages([]);
       setHasOlderMessages(false);
       setEditing(undefined);
@@ -588,9 +602,9 @@ export function TempChatRoom({ code }: { code: string }) {
     const list = listRef.current;
 
     if (list) {
-      list.scrollTop = list.scrollHeight;
+      if (stickToBottomRef.current) list.scrollTop = list.scrollHeight;
     }
-  }, [messages.length, uploadProgress]);
+  }, [messages, state]);
 
   async function join(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -873,6 +887,7 @@ export function TempChatRoom({ code }: { code: string }) {
       invalidateRead();
       if (messages.length >= TEMP_CHAT_MESSAGE_WINDOW)
         setHasOlderMessages(true);
+      stickToBottomRef.current = true;
       setMessages((current) => getTempChatMessageWindow([...current, message]));
       setContent('');
       setFiles([]);
@@ -1111,6 +1126,7 @@ export function TempChatRoom({ code }: { code: string }) {
       title={frameTitle}
       description={frameDescription}
       icon={<MessagesSquare className="size-6" />}
+      compact={state === 'room'}
     >
       {state === 'loading' ? (
         <div className="flex justify-center py-10">
@@ -1174,12 +1190,12 @@ export function TempChatRoom({ code }: { code: string }) {
       ) : null}
 
       {state === 'room' ? (
-        <div className="flex flex-col gap-4">
+        <div className="flex min-w-0 flex-col overflow-hidden rounded-xl border border-border bg-surface">
           {error ? (
             <ErrorAlert title={copy.tinyUrl.errorTitle} message={error} />
           ) : null}
 
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2 border-b border-border bg-surface-secondary px-3 py-2 sm:px-4">
             <Button
               type="button"
               size="sm"
@@ -1202,30 +1218,60 @@ export function TempChatRoom({ code }: { code: string }) {
               <Share2 className="size-4" />
               {strings.share}
             </Button>
+            {meta?.isOwner ? (
+              <Button
+                type="button"
+                size="sm"
+                variant="tertiary"
+                isIconOnly
+                aria-label={strings.deleteChat}
+                className="ml-auto text-danger"
+                onPress={() => setIsDeleteOpen(true)}
+              >
+                <Trash2 className="size-4" />
+              </Button>
+            ) : null}
           </div>
 
           <p role="status" className="sr-only">
             {copyFeedback.value ?? linkCopied.value}
           </p>
           {hasOlderMessages ? (
-            <p className="text-sm text-muted">{strings.messageWindowNotice}</p>
+            <p className="border-b border-border px-4 py-2 text-xs text-muted">
+              {strings.messageWindowNotice}
+            </p>
           ) : null}
           <div
             ref={listRef}
+            onScroll={(event) => {
+              const list = event.currentTarget;
+              stickToBottomRef.current =
+                list.scrollHeight - list.scrollTop - list.clientHeight < 80;
+            }}
             role="log"
             aria-label={meta?.title ?? strings.gateTitle}
             aria-live="polite"
             aria-relevant="additions"
             aria-atomic="false"
-            className="flex h-[min(60dvh,36rem)] min-h-64 flex-col gap-4 overflow-y-auto rounded-xl border border-border bg-surface p-3 sm:p-4"
+            className="flex h-[clamp(16rem,calc(100dvh_-_20rem),48rem)] min-h-0 flex-col overflow-y-auto overscroll-contain bg-background/40 p-3 sm:p-5"
           >
             {messages.length === 0 ? (
-              <Typography.Paragraph className="text-sm text-muted">
+              <div className="m-auto flex max-w-xs flex-col items-center gap-3 text-center text-sm text-muted">
+                <MessagesSquare className="size-8" aria-hidden="true" />
                 {strings.empty}
-              </Typography.Paragraph>
+              </div>
             ) : (
-              <ul className="flex flex-col gap-4">
-                {messages.map((message) => {
+              <ul className="mt-auto flex flex-col gap-3">
+                {messages.map((message, index) => {
+                  const day = new Date(message.createdAt).toLocaleDateString(
+                    localeTag,
+                  );
+                  const previous = messages[index - 1];
+                  const showDay =
+                    !previous ||
+                    new Date(previous.createdAt).toLocaleDateString(
+                      localeTag,
+                    ) !== day;
                   const isOwn = message.memberId === memberId;
                   const rowLabels = {
                     you: strings.you,
@@ -1240,61 +1286,52 @@ export function TempChatRoom({ code }: { code: string }) {
                   };
 
                   return (
-                    <ChatMessageRow
-                      key={message.id}
-                      message={message}
-                      isOwn={isOwn}
-                      localeTag={localeTag}
-                      labels={rowLabels}
-                      isEditing={editing?.id === message.id}
-                      editContent={
-                        editing?.id === message.id ? editing.content : ''
-                      }
-                      onEditContent={(value) =>
-                        setEditing((current) =>
-                          current?.id === message.id
-                            ? { id: current.id, content: value }
-                            : current,
-                        )
-                      }
-                      onSaveEdit={() => void saveEdit()}
-                      onCancelEdit={() => setEditing(undefined)}
-                      onCopyText={copyMessageText}
-                      onEdit={() =>
-                        setEditing({
-                          id: message.id,
-                          content: message.content ?? '',
-                        })
-                      }
-                      onDelete={() => void deleteMessage(message.id)}
-                      onDownload={(attachment) =>
-                        void downloadAttachment(attachment)
-                      }
-                      onOpenImage={openImageViewer}
-                    />
+                    <Fragment key={message.id}>
+                      {showDay ? (
+                        <li className="self-center rounded-full bg-surface-secondary px-3 py-1 text-xs text-muted">
+                          {day}
+                        </li>
+                      ) : null}
+                      <ChatMessageRow
+                        message={message}
+                        isOwn={isOwn}
+                        localeTag={localeTag}
+                        labels={rowLabels}
+                        isEditing={editing?.id === message.id}
+                        editContent={
+                          editing?.id === message.id ? editing.content : ''
+                        }
+                        onEditContent={(value) =>
+                          setEditing((current) =>
+                            current?.id === message.id
+                              ? { id: current.id, content: value }
+                              : current,
+                          )
+                        }
+                        onSaveEdit={() => void saveEdit()}
+                        onCancelEdit={() => setEditing(undefined)}
+                        onCopyText={copyMessageText}
+                        onEdit={() =>
+                          setEditing({
+                            id: message.id,
+                            content: message.content ?? '',
+                          })
+                        }
+                        onDelete={() => void deleteMessage(message.id)}
+                        onDownload={(attachment) =>
+                          void downloadAttachment(attachment)
+                        }
+                        onOpenImage={openImageViewer}
+                      />
+                    </Fragment>
                   );
                 })}
               </ul>
             )}
           </div>
 
-          {meta?.isOwner ? (
-            <div className="flex justify-end">
-              <Button
-                type="button"
-                size="sm"
-                variant="tertiary"
-                className="text-danger"
-                onPress={() => setIsDeleteOpen(true)}
-              >
-                <Trash2 className="size-4" />
-                {strings.deleteChat}
-              </Button>
-            </div>
-          ) : null}
-
           <Form
-            className="flex flex-col gap-3"
+            className="flex flex-col gap-2 border-t border-border bg-surface-secondary p-3 sm:px-4"
             onSubmit={(event) => {
               event.preventDefault();
               void send();
@@ -1330,34 +1367,7 @@ export function TempChatRoom({ code }: { code: string }) {
               </ul>
             ) : null}
 
-            <TextField
-              fullWidth
-              name="temp-chat-message"
-              isDisabled={isSending}
-              value={content}
-              onChange={(value) => {
-                if (!sendInFlightRef.current) setContent(value);
-              }}
-            >
-              <Label className="sr-only">{strings.placeholder}</Label>
-              <TextArea
-                rows={3}
-                variant="secondary"
-                placeholder={strings.placeholder}
-                maxLength={TEMP_CHAT_MAX_MESSAGE_LENGTH}
-                onKeyDown={(event) => {
-                  if (
-                    event.key === 'Enter' &&
-                    (event.ctrlKey || event.metaKey)
-                  ) {
-                    event.preventDefault();
-                    void send();
-                  }
-                }}
-              />
-            </TextField>
-
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="flex min-w-0 items-end gap-2">
               <input
                 ref={fileInputRef}
                 type="file"
@@ -1365,25 +1375,66 @@ export function TempChatRoom({ code }: { code: string }) {
                 disabled={isSending}
                 multiple
                 className="sr-only"
+                tabIndex={-1}
                 onChange={selectFiles}
               />
               <Button
                 type="button"
-                variant="secondary"
+                variant="tertiary"
+                isIconOnly
+                aria-label={strings.attach}
                 isDisabled={isSending}
                 onPress={() => fileInputRef.current?.click()}
               >
-                <Paperclip className="size-4" />
-                {strings.attach}
+                <Paperclip className="size-5" />
               </Button>
-              <Button type="submit" isPending={isSending}>
-                <Send className="size-4" />
-                {strings.send}
+              <TextField
+                className="min-w-0 flex-1"
+                fullWidth
+                name="temp-chat-message"
+                isDisabled={isSending}
+                value={content}
+                onChange={(value) => {
+                  if (!sendInFlightRef.current) setContent(value);
+                }}
+              >
+                <Label className="sr-only">{strings.placeholder}</Label>
+                <TextArea
+                  rows={1}
+                  className="field-sizing-content min-h-10 max-h-36 resize-none rounded-xl"
+                  variant="secondary"
+                  placeholder={strings.placeholder}
+                  maxLength={TEMP_CHAT_MAX_MESSAGE_LENGTH}
+                  onKeyDown={(event) => {
+                    if (
+                      event.key === 'Enter' &&
+                      !event.nativeEvent.isComposing &&
+                      (event.ctrlKey ||
+                        event.metaKey ||
+                        (!event.shiftKey &&
+                          window.matchMedia('(pointer: fine)').matches))
+                    ) {
+                      event.preventDefault();
+                      void send();
+                    }
+                  }}
+                />
+              </TextField>
+              <Button
+                type="submit"
+                isIconOnly
+                aria-label={strings.send}
+                isDisabled={!content.trim() && files.length === 0}
+                isPending={isSending}
+              >
+                <Send className="size-5" />
               </Button>
-              <span className="ml-auto hidden text-xs text-muted pointer-fine:inline">
+            </div>
+            <div className="flex justify-end gap-3 text-xs text-muted">
+              <span className="mr-auto hidden pointer-fine:inline">
                 {strings.sendHint}
               </span>
-              <span className="text-xs text-muted">
+              <span className="tabular-nums">
                 {content.length.toLocaleString(localeTag)} /{' '}
                 {TEMP_CHAT_MAX_MESSAGE_LENGTH.toLocaleString(localeTag)}
               </span>

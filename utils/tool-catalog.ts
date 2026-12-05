@@ -6,11 +6,14 @@ import {
 } from '@/utils/config';
 
 export const toolCategories = [
+  'communication',
   'developer',
   'data',
+  'encoding',
   'text',
   'security',
-  'time-design',
+  'time',
+  'design',
 ] as const satisfies readonly ToolCategory[];
 
 export type AvailableToolConfig = ToolConfig & { status: 'available' };

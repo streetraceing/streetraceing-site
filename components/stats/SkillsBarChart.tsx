@@ -71,7 +71,7 @@ export function SkillsBarChart() {
     <Card
       variant="default"
       aria-labelledby="skills-chart-heading"
-      className="min-w-0 border border-border shadow-none"
+      className="flex h-full min-w-0 flex-col border border-border shadow-none"
     >
       <Card.Header>
         <Card.Title id="skills-chart-heading">
@@ -82,7 +82,7 @@ export function SkillsBarChart() {
         </Card.Description>
       </Card.Header>
 
-      <Card.Content className="grid gap-6 md:grid-cols-[minmax(0,16rem)_minmax(0,1fr)] md:items-center xl:grid-cols-1">
+      <Card.Content className="grid flex-1 content-center gap-6 md:grid-cols-[minmax(0,16rem)_minmax(0,1fr)] md:items-center lg:grid-cols-1">
         <div
           className="relative mx-auto aspect-square w-full max-w-52"
           role="img"

@@ -2,6 +2,7 @@
 
 import { useLocale } from '@/app/providers';
 import { ToolCard } from '@/components/projects/ToolCard';
+import { toolCategoryStyles } from './tool-category-style';
 import { Button } from '@/components/ui/Button';
 import type { ToolCategory, ToolConfig } from '@/utils/config';
 import { getLocaleTag, getText } from '@/utils/i18n';
@@ -138,7 +139,7 @@ export function ToolsDirectory() {
                   }
                 }}
               >
-                <Label>{strings.filters}</Label>
+                <Label className="sr-only">{strings.filters}</Label>
                 <Select.Trigger>
                   <Select.Value />
                   <Select.Indicator />
@@ -177,7 +178,7 @@ export function ToolsDirectory() {
                   }
                 }}
               >
-                <Label>{strings.sort}</Label>
+                <Label className="sr-only">{strings.sort}</Label>
                 <Select.Trigger>
                   <Select.Value />
                   <Select.Indicator />
@@ -201,11 +202,11 @@ export function ToolsDirectory() {
             </div>
           </div>
 
-          <div className="flex min-h-8 flex-wrap items-center justify-between gap-3 lg:col-span-2">
-            <p className="text-sm text-muted" role="status" aria-live="polite">
-              {strings.resultCount.replace('{count}', String(tools.length))}
-            </p>
-            {hasActiveControls ? (
+          <p className="sr-only" role="status" aria-live="polite">
+            {strings.resultCount.replace('{count}', String(tools.length))}
+          </p>
+          {hasActiveControls ? (
+            <div className="flex justify-end lg:col-span-2">
               <Button
                 size="sm"
                 type="button"
@@ -215,14 +216,51 @@ export function ToolsDirectory() {
                 <RotateCcw className="size-4" />
                 {strings.resetAll}
               </Button>
-            ) : null}
-          </div>
+            </div>
+          ) : null}
         </div>
 
-        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-          {tools.map((tool) => (
-            <ToolCard key={tool.slug} tool={tool} />
-          ))}
+        <div className="flex flex-col gap-8">
+          {(deferredQuery.trim() || sort === 'name-asc') && tools.length > 0 ? (
+            <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+              {tools.map((tool) => (
+                <ToolCard key={tool.slug} tool={tool} />
+              ))}
+            </div>
+          ) : (
+            toolCategories.map((category) => {
+              const group = tools.filter((tool) => tool.category === category);
+              if (group.length === 0) return null;
+              return (
+                <section
+                  key={category}
+                  aria-labelledby={`tools-category-${category}`}
+                  className="flex flex-col gap-3"
+                >
+                  <div className="flex items-center gap-2">
+                    <span
+                      className={`grid size-6 shrink-0 place-items-center rounded-md ${toolCategoryStyles[category]}`}
+                      aria-hidden="true"
+                    >
+                      <span className="size-2 rounded-full bg-current" />
+                    </span>
+                    <Typography.Heading
+                      id={`tools-category-${category}`}
+                      level={3}
+                      className="text-lg font-semibold"
+                    >
+                      {strings.categories[category]}
+                    </Typography.Heading>
+                  </div>
+                  <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+                    {group.map((tool) => (
+                      <ToolCard key={tool.slug} tool={tool} />
+                    ))}
+                  </div>
+                </section>
+              );
+            })
+          )}
           {tools.length === 0 ? (
             <Card
               variant="secondary"

@@ -141,7 +141,7 @@ export function ProjectsSection() {
                 }
               }}
             >
-              <Label>{copy.home.projectsFilters}</Label>
+              <Label className="sr-only">{copy.home.projectsFilters}</Label>
               <Select.Trigger>
                 <Select.Value />
                 <Select.Indicator />
@@ -181,7 +181,7 @@ export function ProjectsSection() {
                 }
               }}
             >
-              <Label>{copy.home.projectsSort}</Label>
+              <Label className="sr-only">{copy.home.projectsSort}</Label>
               <Select.Trigger>
                 <Select.Value />
                 <Select.Indicator />
@@ -213,14 +213,11 @@ export function ProjectsSection() {
         </div>
       </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <p role="status" className="text-sm text-muted">
-          {copy.toolsPage.resultCount.replace(
-            '{count}',
-            String(projects.length),
-          )}
-        </p>
-        {query || selectedStatus || sort !== 'relevance' ? (
+      <p role="status" className="sr-only">
+        {copy.toolsPage.resultCount.replace('{count}', String(projects.length))}
+      </p>
+      {query || selectedStatus || sort !== 'relevance' ? (
+        <div className="flex justify-end lg:col-span-2">
           <Button
             size="sm"
             variant="tertiary"
@@ -233,8 +230,8 @@ export function ProjectsSection() {
             <RotateCcw className="size-4" aria-hidden="true" />
             {copy.toolsPage.resetAll}
           </Button>
-        ) : null}
-      </div>
+        </div>
+      ) : null}
 
       <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
         {projects.map((project) => (
