@@ -1,4 +1,15 @@
 import type { ToolCategory } from '@/utils/config';
+import {
+  Binary,
+  Clock3,
+  Code2,
+  Database,
+  FileText,
+  MessagesSquare,
+  Palette,
+  ShieldCheck,
+  type LucideIcon,
+} from 'lucide-react';
 
 // A stable palette shared by the directory and individual tool cards.
 export const toolCategoryStyles = {
@@ -11,3 +22,14 @@ export const toolCategoryStyles = {
   time: 'bg-amber-500/15 text-amber-800 dark:text-amber-300',
   design: 'bg-pink-500/15 text-pink-700 dark:text-pink-300',
 } satisfies Record<ToolCategory, string>;
+
+export const toolCategoryIcons = {
+  communication: MessagesSquare,
+  developer: Code2,
+  data: Database,
+  encoding: Binary,
+  text: FileText,
+  security: ShieldCheck,
+  time: Clock3,
+  design: Palette,
+} satisfies Record<ToolCategory, LucideIcon>;

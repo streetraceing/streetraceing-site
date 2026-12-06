@@ -2,7 +2,7 @@
 
 import { useLocale } from '@/app/providers';
 import { ToolCard } from '@/components/projects/ToolCard';
-import { toolCategoryStyles } from './tool-category-style';
+import { toolCategoryIcons, toolCategoryStyles } from './tool-category-style';
 import { Button } from '@/components/ui/Button';
 import type { ToolCategory, ToolConfig } from '@/utils/config';
 import { getLocaleTag, getText } from '@/utils/i18n';
@@ -153,16 +153,25 @@ export function ToolsDirectory() {
                       {strings.allCategories}
                       <ListBox.ItemIndicator />
                     </ListBox.Item>
-                    {toolCategories.map((category) => (
-                      <ListBox.Item
-                        key={category}
-                        id={category}
-                        textValue={strings.categories[category]}
-                      >
-                        {strings.categories[category]}
-                        <ListBox.ItemIndicator />
-                      </ListBox.Item>
-                    ))}
+                    {toolCategories.map((category) => {
+                      const CategoryIcon = toolCategoryIcons[category];
+                      return (
+                        <ListBox.Item
+                          key={category}
+                          id={category}
+                          textValue={strings.categories[category]}
+                        >
+                          <span
+                            className={`grid size-6 shrink-0 place-items-center rounded-md ${toolCategoryStyles[category]}`}
+                            aria-hidden="true"
+                          >
+                            <CategoryIcon className="size-4" />
+                          </span>
+                          {strings.categories[category]}
+                          <ListBox.ItemIndicator />
+                        </ListBox.Item>
+                      );
+                    })}
                   </ListBox>
                 </Select.Popover>
               </Select>
@@ -231,6 +240,7 @@ export function ToolsDirectory() {
             toolCategories.map((category) => {
               const group = tools.filter((tool) => tool.category === category);
               if (group.length === 0) return null;
+              const CategoryIcon = toolCategoryIcons[category];
               return (
                 <section
                   key={category}
@@ -239,10 +249,10 @@ export function ToolsDirectory() {
                 >
                   <div className="flex items-center gap-2">
                     <span
-                      className={`grid size-6 shrink-0 place-items-center rounded-md ${toolCategoryStyles[category]}`}
+                      className={`grid size-8 shrink-0 place-items-center rounded-lg ${toolCategoryStyles[category]}`}
                       aria-hidden="true"
                     >
-                      <span className="size-2 rounded-full bg-current" />
+                      <CategoryIcon className="size-4" />
                     </span>
                     <Typography.Heading
                       id={`tools-category-${category}`}

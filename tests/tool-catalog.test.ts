@@ -3,7 +3,10 @@ import test from 'node:test';
 
 import { mainPageConfig } from '../utils/config';
 import { translations } from '../utils/i18n';
-import { toolCategoryStyles } from '../components/tools/tool-category-style';
+import {
+  toolCategoryIcons,
+  toolCategoryStyles,
+} from '../components/tools/tool-category-style';
 import {
   availableTools,
   featuredTools,
@@ -63,12 +66,25 @@ test('all tool categories have tools, localized labels and a distinct palette', 
     new Set(Object.values(toolCategoryStyles)).size,
     toolCategories.length,
   );
+  assert.equal(
+    new Set(Object.values(toolCategoryIcons)).size,
+    toolCategories.length,
+  );
   for (const category of toolCategories) {
     assert.ok(availableTools.some((tool) => tool.category === category));
     assert.ok(translations.ru.toolsPage.categories[category].trim());
     assert.ok(translations.en.toolsPage.categories[category].trim());
     assert.ok(toolCategoryStyles[category]);
+    assert.ok(toolCategoryIcons[category]);
   }
   assert.equal(getToolBySlug('temp-chat')?.category, 'communication');
   assert.equal(getToolBySlug('tiny-url')?.category, 'communication');
+});
+
+test('tool tags do not repeat the generic development label', () => {
+  for (const tool of mainPageConfig.tools) {
+    assert.ok(
+      tool.tags.every((tag) => tag.ru !== 'Разработка' && tag.en !== 'Dev'),
+    );
+  }
 });

@@ -515,11 +515,7 @@ export const mainPageConfig: MainPageConfig = {
       ),
       icon: KeyRound,
       status: 'available',
-      tags: [
-        text('UUID', 'UUID'),
-        text('Разработка', 'Dev'),
-        text('Клиент', 'Client'),
-      ],
+      tags: [text('UUID', 'UUID'), text('Клиент', 'Client')],
     },
     {
       slug: 'text-tools',
@@ -686,11 +682,7 @@ export const mainPageConfig: MainPageConfig = {
       ),
       icon: Regex,
       status: 'available',
-      tags: [
-        text('RegExp', 'RegExp'),
-        text('Текст', 'Text'),
-        text('Разработка', 'Dev'),
-      ],
+      tags: [text('RegExp', 'RegExp'), text('Текст', 'Text')],
     },
     {
       slug: 'url-inspector',
@@ -703,11 +695,7 @@ export const mainPageConfig: MainPageConfig = {
       ),
       icon: Link2,
       status: 'available',
-      tags: [
-        text('URL', 'URL'),
-        text('Приватность', 'Privacy'),
-        text('Разработка', 'Dev'),
-      ],
+      tags: [text('URL', 'URL'), text('Приватность', 'Privacy')],
     },
     {
       slug: 'timestamp-converter',
@@ -720,11 +708,7 @@ export const mainPageConfig: MainPageConfig = {
       ),
       icon: Clock3,
       status: 'available',
-      tags: [
-        text('Дата', 'Date'),
-        text('Unix', 'Unix'),
-        text('Разработка', 'Dev'),
-      ],
+      tags: [text('Дата', 'Date'), text('Unix', 'Unix')],
     },
     {
       slug: 'json-to-typescript',
@@ -754,11 +738,7 @@ export const mainPageConfig: MainPageConfig = {
       ),
       icon: GitCompareArrows,
       status: 'available',
-      tags: [
-        text('Diff', 'Diff'),
-        text('Текст', 'Text'),
-        text('Разработка', 'Dev'),
-      ],
+      tags: [text('Diff', 'Diff'), text('Текст', 'Text')],
     },
     {
       slug: 'color-contrast',
@@ -805,11 +785,7 @@ export const mainPageConfig: MainPageConfig = {
       ),
       icon: CalendarClock,
       status: 'available',
-      tags: [
-        text('Cron', 'Cron'),
-        text('Автоматизация', 'Automation'),
-        text('Разработка', 'Dev'),
-      ],
+      tags: [text('Cron', 'Cron'), text('Автоматизация', 'Automation')],
     },
     {
       slug: 'csv-converter',
@@ -869,11 +845,7 @@ export const mainPageConfig: MainPageConfig = {
       ),
       icon: GitBranch,
       status: 'available',
-      tags: [
-        text('SemVer', 'SemVer'),
-        text('Релизы', 'Releases'),
-        text('Разработка', 'Dev'),
-      ],
+      tags: [text('SemVer', 'SemVer'), text('Релизы', 'Releases')],
     },
     {
       slug: 'unix-permissions',
@@ -886,11 +858,7 @@ export const mainPageConfig: MainPageConfig = {
       ),
       icon: FileLock,
       status: 'available',
-      tags: [
-        text('chmod', 'chmod'),
-        text('Linux', 'Linux'),
-        text('Разработка', 'Dev'),
-      ],
+      tags: [text('chmod', 'chmod'), text('Linux', 'Linux')],
     },
     {
       slug: 'subnet-calculator',

@@ -15,18 +15,18 @@ type ToolCardProps = {
 };
 
 export function ToolCard({ tool, featured = false }: ToolCardProps) {
-  const { copy, locale } = useLocale();
+  const { locale } = useLocale();
   const categoryStyle = toolCategoryStyles[tool.category];
   const title = getText(tool.name, locale);
   const card = (
     <Card
       className={cn(
-        'h-full min-w-0 border border-border shadow-none transition-colors group-hover:bg-surface-secondary group-focus-visible:bg-surface-secondary',
+        'flex h-full min-w-0 flex-col border border-border shadow-none transition-colors group-hover:bg-surface-secondary group-focus-visible:bg-surface-secondary',
         tool.status === 'planned' && 'opacity-70',
         featured && 'min-h-64',
       )}
     >
-      <Card.Header className="gap-4">
+      <Card.Header className="flex-none gap-4">
         <div className="flex items-start gap-3">
           {tool.icon ? (
             <span
@@ -54,19 +54,11 @@ export function ToolCard({ tool, featured = false }: ToolCardProps) {
           )}
         </div>
       </Card.Header>
-      <Card.Content className="mt-auto flex flex-col gap-2">
-        <span
-          className={cn(
-            'self-start rounded-md px-2 py-0.5 text-xs font-medium',
-            categoryStyle,
-          )}
-        >
-          {copy.toolsPage.categories[tool.category]}
-        </span>
+      <Card.Footer className="mt-auto block w-full pt-3">
         <p className="wrap-break-word text-sm text-muted">
           {tool.tags.map((tag) => getText(tag, locale)).join(' · ')}
         </p>
-      </Card.Content>
+      </Card.Footer>
     </Card>
   );
 

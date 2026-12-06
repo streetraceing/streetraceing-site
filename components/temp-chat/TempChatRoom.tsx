@@ -185,6 +185,7 @@ function ChatMessageRow({
   onDownload,
   onOpenImage,
 }: ChatMessageRowProps) {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
   const tone = getTempChatMemberTone(message.memberId);
   const timeLabel = new Date(message.createdAt).toLocaleTimeString(localeTag, {
     hour: '2-digit',
@@ -219,23 +220,39 @@ function ChatMessageRow({
             </span>
           </span>
 
-          <Dropdown>
+          <Dropdown isOpen={isMenuOpen} onOpenChange={setIsMenuOpen}>
             <Dropdown.Trigger
               aria-label={labels.messageActions}
-              className="button button--icon-only button--sm button--tertiary flex shrink-0 text-muted"
+              className="button button--icon-only button--sm button--outline flex shrink-0 rounded-lg bg-surface-tertiary hover:bg-default"
             >
               <ButtonRipple />
               <Ellipsis className="size-4" />
             </Dropdown.Trigger>
-            <Dropdown.Popover placement="bottom end">
+            <Dropdown.Popover
+              placement={isOwn ? 'bottom end' : 'bottom start'}
+              className="max-w-[min(20rem,calc(100vw-2rem))]"
+            >
               <Dropdown.Menu
                 onAction={(key) => {
                   if (key === 'copy' && message.content) {
                     onCopyText(message.content);
-                  } else if (key === 'edit') {
+                  } else if (
+                    key === 'edit' &&
+                    isOwn &&
+                    message.attachments.length === 0
+                  ) {
                     onEdit();
-                  } else if (key === 'delete') {
+                  } else if (key === 'delete' && isOwn) {
                     onDelete();
+                  } else if (
+                    typeof key === 'string' &&
+                    key.startsWith('download-')
+                  ) {
+                    const attachment =
+                      message.attachments[
+                        Number(key.slice('download-'.length))
+                      ];
+                    if (attachment) onDownload(attachment);
                   }
                 }}
               >
@@ -249,6 +266,18 @@ function ChatMessageRow({
                     <Label>{labels.editMessage}</Label>
                   </Dropdown.Item>
                 ) : null}
+                {message.attachments.map((attachment, index) => (
+                  <Dropdown.Item
+                    key={`${attachment.path}-${index}`}
+                    id={`download-${index}`}
+                    textValue={`${labels.download}: ${attachment.name}`}
+                  >
+                    <Download className="size-4 shrink-0" aria-hidden="true" />
+                    <Label className="min-w-0 wrap-break-word">
+                      {labels.download}: {attachment.name}
+                    </Label>
+                  </Dropdown.Item>
+                ))}
                 {isOwn ? (
                   <Dropdown.Item
                     id="delete"
@@ -277,14 +306,24 @@ function ChatMessageRow({
               <Button size="sm" onPress={onSaveEdit}>
                 {labels.save}
               </Button>
-              <Button size="sm" variant="tertiary" onPress={onCancelEdit}>
+              <Button size="sm" variant="outline" onPress={onCancelEdit}>
                 {labels.cancel}
               </Button>
             </div>
           </div>
         ) : (
           <div
-            className={`flex max-w-full min-w-0 flex-col gap-2 rounded-2xl px-3.5 py-2.5 ${isOwn ? 'rounded-br-sm bg-accent/15' : 'rounded-bl-sm bg-surface-secondary'}`}
+            className={`flex max-w-full min-w-0 flex-col gap-2 rounded-2xl border px-3.5 py-2.5 ${isOwn ? 'rounded-br-sm border-accent/25 bg-accent/20' : 'rounded-bl-sm border-border bg-surface-tertiary'}`}
+            onContextMenu={(event) => {
+              if (
+                !window.matchMedia('(any-pointer: fine)').matches &&
+                window.getSelection()?.toString()
+              ) {
+                return;
+              }
+              event.preventDefault();
+              setIsMenuOpen(true);
+            }}
           >
             {message.content ? (
               <Typography.Paragraph
@@ -319,8 +358,8 @@ function ChatMessageRow({
                       key={`${attachment.path}-${attachmentIndex}`}
                       type="button"
                       size="sm"
-                      variant="tertiary"
-                      className="h-auto max-w-full whitespace-normal text-left"
+                      variant="outline"
+                      className="h-auto max-w-full bg-surface-secondary text-left whitespace-normal"
                       onPress={() => onDownload(attachment)}
                     >
                       <Download className="size-4" />
@@ -1190,16 +1229,17 @@ export function TempChatRoom({ code }: { code: string }) {
       ) : null}
 
       {state === 'room' ? (
-        <div className="flex min-w-0 flex-col overflow-hidden rounded-xl border border-border bg-surface">
+        <div className="flex min-w-0 flex-col overflow-hidden rounded-xl border border-border bg-surface-secondary">
           {error ? (
             <ErrorAlert title={copy.tinyUrl.errorTitle} message={error} />
           ) : null}
 
-          <div className="flex flex-wrap items-center gap-2 border-b border-border bg-surface-secondary px-3 py-2 sm:px-4">
+          <div className="flex flex-wrap items-center gap-2 border-b border-border bg-surface-tertiary px-3 py-2 sm:px-4">
             <Button
               type="button"
               size="sm"
-              variant="secondary"
+              variant="outline"
+              className="bg-surface-secondary hover:bg-default"
               onPress={() => void copyChatLink()}
             >
               {linkCopied.value ? (
@@ -1212,7 +1252,8 @@ export function TempChatRoom({ code }: { code: string }) {
             <Button
               type="button"
               size="sm"
-              variant="tertiary"
+              variant="outline"
+              className="bg-surface-secondary hover:bg-default"
               onPress={shareChat}
             >
               <Share2 className="size-4" />
@@ -1222,10 +1263,10 @@ export function TempChatRoom({ code }: { code: string }) {
               <Button
                 type="button"
                 size="sm"
-                variant="tertiary"
+                variant="danger-soft"
                 isIconOnly
                 aria-label={strings.deleteChat}
-                className="ml-auto text-danger"
+                className="ml-auto"
                 onPress={() => setIsDeleteOpen(true)}
               >
                 <Trash2 className="size-4" />
@@ -1253,7 +1294,7 @@ export function TempChatRoom({ code }: { code: string }) {
             aria-live="polite"
             aria-relevant="additions"
             aria-atomic="false"
-            className="flex h-[clamp(16rem,calc(100dvh_-_20rem),48rem)] min-h-0 flex-col overflow-y-auto overscroll-contain bg-background/40 p-3 sm:p-5"
+            className="flex h-[clamp(16rem,calc(100dvh_-_20rem),48rem)] min-h-0 flex-col overflow-y-auto overscroll-contain bg-surface-secondary p-3 sm:p-5"
           >
             {messages.length === 0 ? (
               <div className="m-auto flex max-w-xs flex-col items-center gap-3 text-center text-sm text-muted">
@@ -1288,7 +1329,7 @@ export function TempChatRoom({ code }: { code: string }) {
                   return (
                     <Fragment key={message.id}>
                       {showDay ? (
-                        <li className="self-center rounded-full bg-surface-secondary px-3 py-1 text-xs text-muted">
+                        <li className="self-center rounded-full border border-border bg-surface-tertiary px-3 py-1 text-xs text-muted">
                           {day}
                         </li>
                       ) : null}
@@ -1331,7 +1372,7 @@ export function TempChatRoom({ code }: { code: string }) {
           </div>
 
           <Form
-            className="flex flex-col gap-2 border-t border-border bg-surface-secondary p-3 sm:px-4"
+            className="flex flex-col gap-2 border-t border-border bg-surface-tertiary p-3 sm:px-4"
             onSubmit={(event) => {
               event.preventDefault();
               void send();
@@ -1355,7 +1396,7 @@ export function TempChatRoom({ code }: { code: string }) {
                       type="button"
                       isIconOnly
                       size="sm"
-                      variant="tertiary"
+                      variant="outline"
                       aria-label={strings.cancel}
                       isDisabled={isSending}
                       onPress={() => removeFile(fileIndex)}
@@ -1380,8 +1421,9 @@ export function TempChatRoom({ code }: { code: string }) {
               />
               <Button
                 type="button"
-                variant="tertiary"
+                variant="outline"
                 isIconOnly
+                className="shrink-0 rounded-xl bg-surface-secondary hover:bg-default"
                 aria-label={strings.attach}
                 isDisabled={isSending}
                 onPress={() => fileInputRef.current?.click()}
@@ -1401,7 +1443,7 @@ export function TempChatRoom({ code }: { code: string }) {
                 <Label className="sr-only">{strings.placeholder}</Label>
                 <TextArea
                   rows={1}
-                  className="field-sizing-content min-h-10 max-h-36 resize-none rounded-xl"
+                  className="field-sizing-content min-h-10 max-h-36 resize-none rounded-xl border border-border bg-surface-secondary focus-visible:border-accent"
                   variant="secondary"
                   placeholder={strings.placeholder}
                   maxLength={TEMP_CHAT_MAX_MESSAGE_LENGTH}
@@ -1423,6 +1465,7 @@ export function TempChatRoom({ code }: { code: string }) {
               <Button
                 type="submit"
                 isIconOnly
+                className="shrink-0 rounded-xl"
                 aria-label={strings.send}
                 isDisabled={!content.trim() && files.length === 0}
                 isPending={isSending}
