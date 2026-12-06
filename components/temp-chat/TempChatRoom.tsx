@@ -223,7 +223,7 @@ function ChatMessageRow({
           <Dropdown isOpen={isMenuOpen} onOpenChange={setIsMenuOpen}>
             <Dropdown.Trigger
               aria-label={labels.messageActions}
-              className="button button--icon-only button--sm button--outline flex shrink-0 rounded-lg bg-surface-tertiary hover:bg-default"
+              className="button button--icon-only button--sm button--tertiary flex shrink-0"
             >
               <ButtonRipple />
               <Ellipsis className="size-4" />
@@ -359,7 +359,7 @@ function ChatMessageRow({
                       type="button"
                       size="sm"
                       variant="outline"
-                      className="h-auto max-w-full bg-surface-secondary text-left whitespace-normal"
+                      className="h-auto max-w-full text-left whitespace-normal"
                       onPress={() => onDownload(attachment)}
                     >
                       <Download className="size-4" />
@@ -1166,6 +1166,47 @@ export function TempChatRoom({ code }: { code: string }) {
       description={frameDescription}
       icon={<MessagesSquare className="size-6" />}
       compact={state === 'room'}
+      separateContent={state === 'room'}
+      headerActions={
+        state === 'room' ? (
+          <div className="flex max-w-full shrink-0 flex-wrap items-center gap-2 md:justify-end">
+            <Button
+              type="button"
+              size="sm"
+              variant="secondary"
+              onPress={() => void copyChatLink()}
+            >
+              {linkCopied.value ? (
+                <Check className="size-4" />
+              ) : (
+                <Link2 className="size-4" />
+              )}
+              {linkCopied.value ? strings.copied : strings.copyLink}
+            </Button>
+            <Button
+              type="button"
+              size="sm"
+              variant="secondary"
+              onPress={shareChat}
+            >
+              <Share2 className="size-4" />
+              {strings.share}
+            </Button>
+            {meta?.isOwner ? (
+              <Button
+                type="button"
+                size="sm"
+                variant="danger-soft"
+                isIconOnly
+                aria-label={strings.deleteChat}
+                onPress={() => setIsDeleteOpen(true)}
+              >
+                <Trash2 className="size-4" />
+              </Button>
+            ) : null}
+          </div>
+        ) : null
+      }
     >
       {state === 'loading' ? (
         <div className="flex justify-center py-10">
@@ -1229,50 +1270,10 @@ export function TempChatRoom({ code }: { code: string }) {
       ) : null}
 
       {state === 'room' ? (
-        <div className="flex min-w-0 flex-col overflow-hidden rounded-xl border border-border bg-surface-secondary">
+        <div className="flex min-w-0 flex-col">
           {error ? (
             <ErrorAlert title={copy.tinyUrl.errorTitle} message={error} />
           ) : null}
-
-          <div className="flex flex-wrap items-center gap-2 border-b border-border bg-surface-tertiary px-3 py-2 sm:px-4">
-            <Button
-              type="button"
-              size="sm"
-              variant="outline"
-              className="bg-surface-secondary hover:bg-default"
-              onPress={() => void copyChatLink()}
-            >
-              {linkCopied.value ? (
-                <Check className="size-4" />
-              ) : (
-                <Link2 className="size-4" />
-              )}
-              {linkCopied.value ? strings.copied : strings.copyLink}
-            </Button>
-            <Button
-              type="button"
-              size="sm"
-              variant="outline"
-              className="bg-surface-secondary hover:bg-default"
-              onPress={shareChat}
-            >
-              <Share2 className="size-4" />
-              {strings.share}
-            </Button>
-            {meta?.isOwner ? (
-              <Button
-                type="button"
-                size="sm"
-                variant="danger-soft"
-                isIconOnly
-                aria-label={strings.deleteChat}
-                className="ml-auto"
-                onPress={() => setIsDeleteOpen(true)}
-              >
-                <Trash2 className="size-4" />
-              </Button>
-            ) : null}
-          </div>
 
           <p role="status" className="sr-only">
             {copyFeedback.value ?? linkCopied.value}
@@ -1294,7 +1295,7 @@ export function TempChatRoom({ code }: { code: string }) {
             aria-live="polite"
             aria-relevant="additions"
             aria-atomic="false"
-            className="flex h-[clamp(16rem,calc(100dvh_-_20rem),48rem)] min-h-0 flex-col overflow-y-auto overscroll-contain bg-surface-secondary p-3 sm:p-5"
+            className="flex h-[clamp(16rem,calc(100dvh_-_20rem),48rem)] min-h-0 flex-col overflow-y-auto overscroll-contain px-1 py-3 sm:px-2 sm:py-4"
           >
             {messages.length === 0 ? (
               <div className="m-auto flex max-w-xs flex-col items-center gap-3 text-center text-sm text-muted">
@@ -1329,7 +1330,7 @@ export function TempChatRoom({ code }: { code: string }) {
                   return (
                     <Fragment key={message.id}>
                       {showDay ? (
-                        <li className="self-center rounded-full border border-border bg-surface-tertiary px-3 py-1 text-xs text-muted">
+                        <li className="self-center rounded-full bg-default px-3 py-1 text-xs text-muted">
                           {day}
                         </li>
                       ) : null}
@@ -1372,7 +1373,7 @@ export function TempChatRoom({ code }: { code: string }) {
           </div>
 
           <Form
-            className="flex flex-col gap-2 border-t border-border bg-surface-tertiary p-3 sm:px-4"
+            className="flex flex-col gap-2 border-t border-border pt-3"
             onSubmit={(event) => {
               event.preventDefault();
               void send();
@@ -1383,7 +1384,7 @@ export function TempChatRoom({ code }: { code: string }) {
                 {files.map((file, fileIndex) => (
                   <li
                     key={`${file.name}-${fileIndex}`}
-                    className="flex items-center justify-between gap-2 rounded-lg border border-border bg-surface-secondary px-3 py-2 text-sm"
+                    className="flex items-center justify-between gap-2 rounded-lg border border-border px-3 py-2 text-sm"
                   >
                     <span className="flex min-w-0 items-center gap-2">
                       <FileText className="size-4 shrink-0 text-muted" />
@@ -1421,9 +1422,9 @@ export function TempChatRoom({ code }: { code: string }) {
               />
               <Button
                 type="button"
-                variant="outline"
+                variant="secondary"
                 isIconOnly
-                className="shrink-0 rounded-xl bg-surface-secondary hover:bg-default"
+                className="shrink-0"
                 aria-label={strings.attach}
                 isDisabled={isSending}
                 onPress={() => fileInputRef.current?.click()}
@@ -1443,7 +1444,7 @@ export function TempChatRoom({ code }: { code: string }) {
                 <Label className="sr-only">{strings.placeholder}</Label>
                 <TextArea
                   rows={1}
-                  className="field-sizing-content min-h-10 max-h-36 resize-none rounded-xl border border-border bg-surface-secondary focus-visible:border-accent"
+                  className="field-sizing-content min-h-10 max-h-36 resize-none"
                   variant="secondary"
                   placeholder={strings.placeholder}
                   maxLength={TEMP_CHAT_MAX_MESSAGE_LENGTH}
@@ -1465,7 +1466,7 @@ export function TempChatRoom({ code }: { code: string }) {
               <Button
                 type="submit"
                 isIconOnly
-                className="shrink-0 rounded-xl"
+                className="shrink-0"
                 aria-label={strings.send}
                 isDisabled={!content.trim() && files.length === 0}
                 isPending={isSending}
