@@ -2,7 +2,6 @@
 
 import {
   Alert,
-  Card,
   Checkbox,
   Description,
   FieldError,
@@ -79,9 +78,15 @@ function Field({
     >
       <Label>{label}</Label>
       {rows ? (
-        <TextArea rows={rows} maxLength={maxLength} />
+        <TextArea
+          variant="primary"
+          fullWidth
+          rows={rows}
+          maxLength={maxLength}
+          className="resize-y"
+        />
       ) : (
-        <Input maxLength={maxLength} />
+        <Input variant="primary" fullWidth maxLength={maxLength} />
       )}
       {hint ? <Description>{hint}</Description> : null}
       <FieldError />
@@ -137,6 +142,8 @@ function IconPicker({
   const strings = copy.projectEditor;
   return (
     <Select
+      variant="primary"
+      fullWidth
       value={value}
       onChange={(key) => {
         if (typeof key === 'string' && Object.hasOwn(projectIcons, key))
@@ -145,7 +152,17 @@ function IconPicker({
     >
       <Label>{strings.icon}</Label>
       <Select.Trigger>
-        <Select.Value />
+        <Select.Value>
+          {() => {
+            const Icon = projectIcons[value];
+            return (
+              <span className="flex min-w-0 items-center gap-2">
+                <Icon className="size-4 shrink-0" aria-hidden="true" />
+                <span className="truncate">{strings.icons[value]}</span>
+              </span>
+            );
+          }}
+        </Select.Value>
         <Select.Indicator />
       </Select.Trigger>
       <Select.Popover>
@@ -154,8 +171,8 @@ function IconPicker({
             const Icon = projectIcons[key];
             return (
               <ListBox.Item key={key} id={key} textValue={strings.icons[key]}>
-                <Icon className="size-4" />
-                {strings.icons[key]}
+                <Icon className="size-4 shrink-0" aria-hidden="true" />
+                <Label>{strings.icons[key]}</Label>
                 <ListBox.ItemIndicator />
               </ListBox.Item>
             );
@@ -176,12 +193,16 @@ function EditorSection({
   children: ReactNode;
 }) {
   return (
-    <Card id={id} className="scroll-mt-24">
-      <Card.Header>
-        <Typography.Heading level={2}>{title}</Typography.Heading>
-      </Card.Header>
-      <Card.Content className="flex flex-col gap-4">{children}</Card.Content>
-    </Card>
+    <section
+      id={id}
+      className="flex min-w-0 scroll-mt-24 flex-col gap-5 border-t border-border pt-6 sm:pt-8"
+      aria-labelledby={`${id}-heading`}
+    >
+      <Typography.Heading id={`${id}-heading`} level={2}>
+        {title}
+      </Typography.Heading>
+      {children}
+    </section>
   );
 }
 
@@ -208,9 +229,9 @@ function ListEditor<T>({
       {items.map((item, index) => (
         <div
           key={ids[index]}
-          className="flex min-w-0 flex-col gap-3 rounded-xl border border-border p-3"
+          className="flex min-w-0 flex-col gap-3 border-b border-border pb-4"
         >
-          <div className="flex justify-between items-center">
+          <div className="flex items-center justify-between">
             <span className="text-sm text-muted">{index + 1}</span>
             <Button
               type="button"
@@ -418,7 +439,7 @@ export function ProjectEditor({
 
   return (
     <Page header={<Header />} footer={<Footer />}>
-      <Container className="flex max-w-4xl flex-col gap-4 py-6 sm:py-10">
+      <Container className="flex max-w-5xl flex-col gap-5 py-6 sm:py-10">
         <Button
           type="button"
           variant="tertiary"
@@ -447,24 +468,25 @@ export function ProjectEditor({
           </Alert>
         ) : (
           <Form
-            className="flex flex-col gap-4"
+            className="flex flex-col gap-6"
             onSubmit={(event) => void save(event)}
           >
-            <nav
-              aria-label={strings.edit}
-              className="flex flex-wrap gap-x-4 gap-y-2 text-sm"
-            >
+            <nav aria-label={strings.edit} className="flex flex-wrap gap-2">
               {sections.map(([id, label]) => (
                 <a
                   key={id}
                   href={`#edit-${id}`}
-                  className="text-muted underline-offset-4 hover:text-foreground hover:underline focus-visible:underline"
+                  className="button button--secondary button--sm"
                 >
+                  <ButtonRipple />
                   {label}
                 </a>
               ))}
             </nav>
-            <fieldset disabled={saving} className="flex min-w-0 flex-col gap-4">
+            <fieldset
+              disabled={saving}
+              className="flex min-w-0 flex-col gap-8 sm:gap-10"
+            >
               <EditorSection id="edit-general" title={strings.general}>
                 <Field
                   label={strings.name}
@@ -487,10 +509,30 @@ export function ProjectEditor({
                   maxLength={6000}
                   rows={5}
                 />
-                <IconPicker
-                  value={draft.icon}
-                  onChange={(value) => update('icon', value)}
-                />
+                <div className="grid items-start gap-3 sm:grid-cols-2">
+                  <IconPicker
+                    value={draft.icon}
+                    onChange={(value) => update('icon', value)}
+                  />
+                  <TextField
+                    fullWidth
+                    name="progress"
+                    type="number"
+                    value={progress}
+                    onChange={setProgress}
+                    isRequired
+                  >
+                    <Label>{strings.progress}</Label>
+                    <Input
+                      variant="primary"
+                      fullWidth
+                      min={0}
+                      max={100}
+                      step={1}
+                    />
+                    <FieldError />
+                  </TextField>
+                </div>
                 <Field
                   label={strings.colors}
                   value={colors}
@@ -523,18 +565,6 @@ export function ProjectEditor({
                       </span>
                     ))}
                 </div>
-                <TextField
-                  fullWidth
-                  name="progress"
-                  type="number"
-                  value={progress}
-                  onChange={setProgress}
-                  isRequired
-                >
-                  <Label>{strings.progress}</Label>
-                  <Input min={0} max={100} step={1} />
-                  <FieldError />
-                </TextField>
                 <fieldset className="flex flex-col gap-2">
                   <legend className="mb-2 text-sm font-medium">
                     {strings.statuses}
@@ -556,10 +586,10 @@ export function ProjectEditor({
                         }
                       >
                         <Checkbox.Content>
-                          <Checkbox.Control>
+                          <Checkbox.Control className="border border-border">
                             <Checkbox.Indicator />
                           </Checkbox.Control>
-                          <Label>{copy.project.status[status]}</Label>
+                          {copy.project.status[status]}
                         </Checkbox.Content>
                       </Checkbox>
                     ))}
@@ -669,41 +699,39 @@ export function ProjectEditor({
                 />
               </EditorSection>
             </fieldset>
-            <Card className="sticky bottom-2 z-10 border border-border shadow-md">
-              <Card.Content className="gap-3">
-                {error ? (
-                  <Alert status="danger">
-                    <Alert.Indicator />
-                    <Alert.Content>
-                      <Alert.Description>{error}</Alert.Description>
-                    </Alert.Content>
-                  </Alert>
-                ) : null}
-                <div className="flex flex-wrap items-center justify-between gap-3">
-                  <span className="text-sm text-muted" role="status">
-                    {saving ? strings.saving : dirty ? strings.unsaved : ''}
-                  </span>
-                  <div className="ml-auto flex gap-2">
-                    <Button
-                      type="button"
-                      variant="tertiary"
-                      isDisabled={saving}
-                      onPress={leave}
-                    >
-                      {strings.cancel}
-                    </Button>
-                    <Button
-                      type="submit"
-                      isPending={saving}
-                      isDisabled={!dirty || saving}
-                    >
-                      <Save className="size-4" />
-                      {strings.save}
-                    </Button>
-                  </div>
+            <div className="flex flex-col gap-3 border-t border-border pt-5">
+              {error ? (
+                <Alert status="danger">
+                  <Alert.Indicator />
+                  <Alert.Content>
+                    <Alert.Description>{error}</Alert.Description>
+                  </Alert.Content>
+                </Alert>
+              ) : null}
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <span className="text-sm text-muted" role="status">
+                  {saving ? strings.saving : dirty ? strings.unsaved : ''}
+                </span>
+                <div className="ml-auto flex gap-2">
+                  <Button
+                    type="button"
+                    variant="tertiary"
+                    isDisabled={saving}
+                    onPress={leave}
+                  >
+                    {strings.cancel}
+                  </Button>
+                  <Button
+                    type="submit"
+                    isPending={saving}
+                    isDisabled={!dirty || saving}
+                  >
+                    <Save className="size-4" />
+                    {strings.save}
+                  </Button>
                 </div>
-              </Card.Content>
-            </Card>
+              </div>
+            </div>
           </Form>
         )}
         {!canEdit ? (

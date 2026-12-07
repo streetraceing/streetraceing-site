@@ -93,7 +93,7 @@ Dev Notes are authored Markdown. Keep the original author text; do not machine-t
 
 ## Adding content
 
-- Register new project slugs or generic tools in `mainPageConfig` in `utils/config.ts` and provide both locales for every `LocalizedText` field. Existing projects can be edited in author mode at `/project/[slug]/edit`.
+- Register new project slugs or generic tools in `mainPageConfig` in `utils/config.ts` and provide both locales for every `LocalizedText` field. Existing projects can be edited in author mode at `/project/[slug]/edit`. The author-only project card menu opens on right-click, Shift+F10, or the inline ellipsis; the card itself remains a normal link. Keep editor sections on the page background with primary HeroUI fields and simple dividers, not nested cards.
 - For a generic tool, set its `component` identifier and register the implementation once in `components/tools/ToolPageContent.tsx`; the searchable `/tools` directory is generated from the same config.
 - Tiny URL remains a dedicated route because it has server-backed behavior, but its page must use the same default HeroUI `ToolPageFrame`, form components, alerts, cards, and result presentation as the browser-only tools. Do not add a separate custom surface system for individual tool pages.
 - Tool results should go through `ToolOutput` with the closest format variant (`json`, `typescript`, `diff`, `key-value`, `jwt`, `regex`, `hash`, and so on) instead of adding one-off `<pre>` blocks. Keep highlighting React-rendered; do not inject highlighted HTML.

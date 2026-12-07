@@ -229,6 +229,8 @@ export const translations = {
     },
     projectEditor: {
       edit: 'Редактировать проект',
+      actions: 'Действия с проектом',
+      openNewTab: 'Открыть в новой вкладке',
       general: 'Основное',
       name: 'Название',
       short: 'Краткое описание',
@@ -1190,6 +1192,8 @@ export const translations = {
     },
     projectEditor: {
       edit: 'Edit project',
+      actions: 'Project actions',
+      openNewTab: 'Open in new tab',
       general: 'General',
       name: 'Name',
       short: 'Short description',

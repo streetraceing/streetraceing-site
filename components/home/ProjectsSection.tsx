@@ -1,7 +1,7 @@
 'use client';
 
-import { Button, ButtonRipple } from '@/components/ui/Button';
-import { useAuthorSession, useLocale } from '@/app/providers';
+import { Button } from '@/components/ui/Button';
+import { useLocale } from '@/app/providers';
 import { ProjectCard } from '@/components/projects/ProjectCard';
 import { type ProjectConfig, type ProjectStatus } from '@/utils/config';
 import { getLocaleTag, getText } from '@/utils/i18n';
@@ -20,8 +20,7 @@ import {
   Typography,
 } from '@heroui/react';
 import Fuse from 'fuse.js';
-import Link from 'next/link';
-import { Pencil, RotateCcw } from 'lucide-react';
+import { RotateCcw } from 'lucide-react';
 import { useDeferredValue, useMemo, useState } from 'react';
 
 type ProjectSort = 'relevance' | 'progress-desc' | 'name-asc';
@@ -42,7 +41,6 @@ export function ProjectsSection({
   overrides: Record<string, ProjectEditorData>;
 }) {
   const { copy, locale } = useLocale();
-  const { session } = useAuthorSession();
   const projectCatalog = useMemo(
     () =>
       defaultCatalog.map((project) =>
@@ -249,22 +247,7 @@ export function ProjectsSection({
 
       <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
         {projects.map((project) => (
-          <div key={project.slug} className="flex min-w-0 flex-col gap-1">
-            <div className="flex flex-1 flex-col">
-              <ProjectCard project={project} />
-            </div>
-            {session?.authenticated ? (
-              <Link
-                href={`/project/${project.slug}/edit`}
-                className="button button--tertiary button--sm self-end"
-                aria-label={`${copy.projectEditor.edit}: ${project.name}`}
-              >
-                <ButtonRipple />
-                <Pencil className="size-4" />
-                {copy.projectEditor.edit}
-              </Link>
-            ) : null}
-          </div>
+          <ProjectCard key={project.slug} project={project} />
         ))}
         {projects.length === 0 ? (
           <Card variant="secondary" className="col-span-full">
