@@ -1,7 +1,7 @@
 'use client';
 
 import { useAuthorSession, useLocale } from '@/app/providers';
-import { ButtonRipple } from '@/components/ui/Button';
+import { Button } from '@/components/ui/Button';
 import type { ProjectConfig } from '@/utils/config';
 import { getText } from '@/utils/i18n';
 import { getProjectHref } from '@/utils/project-catalog';
@@ -107,17 +107,24 @@ export function ProjectCard({ project }: ProjectCardProps) {
       {isAuthor ? (
         <div className="absolute top-4 right-4">
           <Dropdown isOpen={isMenuOpen} onOpenChange={setIsMenuOpen}>
-            <Dropdown.Trigger
-              type="button"
-              aria-label={`${strings.actions}: ${project.name}`}
-              className="button button--icon-only button--sm button--tertiary"
-            >
-              <ButtonRipple />
-              <Ellipsis className="size-4" aria-hidden="true" />
+            <Dropdown.Trigger>
+              <Button
+                type="button"
+                aria-label={`${strings.actions}: ${project.name}`}
+                isIconOnly
+                size="sm"
+                variant="tertiary"
+                className="project-card-menu-trigger relative inline-flex size-8 shrink-0 items-center justify-center p-0"
+              >
+                <Ellipsis
+                  className="block size-4 shrink-0"
+                  aria-hidden="true"
+                />
+              </Button>
             </Dropdown.Trigger>
             <Dropdown.Popover
               placement="bottom end"
-              className="max-w-[calc(100vw-2rem)]"
+              className="project-card-menu max-w-[calc(100vw-2rem)]"
             >
               <Dropdown.Menu
                 onAction={(key) => {

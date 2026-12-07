@@ -101,3 +101,12 @@ button:not(:has(> .button-ripple-layer)):active::after {
     display: none;
   }
 }
+
+/* HeroUI 3.2.5 applies native focus-visible to pointer-focused menu items.
+   React Aria's data attribute preserves the keyboard-only focus indicator. */
+.project-card-menu .menu-item:focus-visible:not([data-focus-visible='true']),
+.project-card-menu-trigger:focus-visible:not([data-focus-visible='true']) {
+  outline: none;
+  --tw-ring-shadow: 0 0 #0000;
+  --tw-ring-offset-shadow: 0 0 #0000;
+}
