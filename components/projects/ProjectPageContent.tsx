@@ -1,17 +1,18 @@
 'use client';
 
-import { useLocale } from '@/app/providers';
+import { useAuthorSession, useLocale } from '@/app/providers';
 import { ButtonRipple } from '@/components/ui/Button';
 import { Container } from '@/components/layout/Container';
 import { Footer } from '@/components/layout/Footer';
 import { Header } from '@/components/layout/Header';
 import { Page } from '@/components/layout/Page';
 import { getText } from '@/utils/i18n';
+import { applyProjectEditorData } from '@/utils/project-editor';
 import { getProjectBySlug } from '@/utils/project-catalog';
 import type { ProjectContentData } from '@/utils/project-content';
 import type { ProjectDocumentation } from '@/utils/project-documentation';
 import { Card, Typography } from '@heroui/react';
-import { ArrowLeft } from 'lucide-react';
+import { ArrowLeft, Pencil } from 'lucide-react';
 import Link from 'next/link';
 
 import { ProjectActions } from './ProjectActions';
@@ -29,11 +30,14 @@ export function ProjectPageContent({
   documentation?: ProjectDocumentation;
 }) {
   const { copy, locale } = useLocale();
-  const project = getProjectBySlug(slug);
+  const { session } = useAuthorSession();
+  const baseProject = getProjectBySlug(slug);
 
-  if (!project) {
+  if (!baseProject) {
     return null;
   }
+
+  const project = applyProjectEditorData(baseProject, initialContent.metadata);
 
   return (
     <Page header={<Header />} footer={<Footer />}>
@@ -64,6 +68,16 @@ export function ProjectPageContent({
                 </Card.Description>
               </div>
             </div>
+            {session?.authenticated ? (
+              <Link
+                href={`/project/${slug}/edit`}
+                className="button button--secondary button--sm self-start"
+              >
+                <ButtonRipple />
+                <Pencil className="size-4" />
+                {copy.projectEditor.edit}
+              </Link>
+            ) : null}
           </Card.Header>
           <Card.Content className="gap-6 py-4 sm:py-6">
             <ProjectActions project={project} showProjectPageLink={false} />
@@ -83,13 +97,14 @@ export function ProjectPageContent({
           </Card>
         ) : null}
 
-        <div className="mx-auto w-full max-w-4xl">
-          <ProjectContentSection
-            key={project.slug}
-            project={project}
-            initialContent={initialContent}
-          />
-        </div>
+        {initialContent.imageUrls.length > 0 ? (
+          <div className="mx-auto w-full max-w-4xl">
+            <ProjectContentSection
+              project={project}
+              initialContent={initialContent}
+            />
+          </div>
+        ) : null}
       </Container>
     </Page>
   );

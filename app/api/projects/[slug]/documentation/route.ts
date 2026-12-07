@@ -4,6 +4,8 @@ import {
   resolveProjectDocumentationUrl,
 } from '@/lib/project-documentation';
 import { getRequestLocale, translations } from '@/utils/i18n';
+import { readProjectContent } from '@/lib/project-content';
+import { applyProjectEditorData } from '@/utils/project-editor';
 import { getProjectBySlug } from '@/utils/project-catalog';
 import { checkDurableRateLimit, getClientAddress } from '@/utils/rate-limit';
 
@@ -20,7 +22,11 @@ export async function GET(request: Request, context: RouteContext) {
   const strings =
     translations[getRequestLocale(request)].api.projectDocumentation;
   const { slug } = await context.params;
-  const project = getProjectBySlug(slug);
+  const baseProject = getProjectBySlug(slug);
+  const content = baseProject ? await readProjectContent(slug) : undefined;
+  const project = baseProject
+    ? applyProjectEditorData(baseProject, content?.metadata ?? null)
+    : undefined;
 
   if (!project?.documentationUrl) {
     return noStoreJson({ error: strings.notFound }, { status: 404 });

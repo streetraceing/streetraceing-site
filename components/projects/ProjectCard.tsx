@@ -21,7 +21,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
   return (
     <Link
       href={getProjectHref(project)}
-      className="group block h-full rounded-2xl text-left no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+      className="group block h-full flex-1 rounded-2xl text-left no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
     >
       <Card className="flex h-full min-w-0 flex-col border border-border shadow-none transition-colors group-hover:bg-surface-secondary group-focus-visible:bg-surface-secondary">
         <Card.Header className="gap-3">

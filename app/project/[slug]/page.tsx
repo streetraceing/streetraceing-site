@@ -8,6 +8,7 @@ import { readProjectDocumentation } from '@/lib/project-documentation';
 import { getServerLocale } from '@/lib/server-locale';
 import { getText } from '@/utils/i18n';
 import { getProjectBySlug, getProjectHref } from '@/utils/project-catalog';
+import { applyProjectEditorData } from '@/utils/project-editor';
 import { createPageMetadata, createProjectJsonLd } from '@/utils/seo';
 
 type ProjectPageProps = {
@@ -20,11 +21,17 @@ export async function generateMetadata({
   params,
 }: ProjectPageProps): Promise<Metadata> {
   const [{ slug }, locale] = await Promise.all([params, getServerLocale()]);
-  const project = getProjectBySlug(slug);
+  const baseProject = getProjectBySlug(slug);
 
-  if (!project) {
+  if (!baseProject) {
     notFound();
   }
+
+  const content = await readProjectContent(slug);
+  const project = applyProjectEditorData(
+    baseProject,
+    content?.metadata ?? null,
+  );
 
   return createPageMetadata({
     locale,
@@ -37,20 +44,22 @@ export async function generateMetadata({
 
 export default async function ProjectPage({ params }: ProjectPageProps) {
   const [{ slug }, locale] = await Promise.all([params, getServerLocale()]);
-  const project = getProjectBySlug(slug);
+  const baseProject = getProjectBySlug(slug);
 
-  if (!project) {
+  if (!baseProject) {
     notFound();
   }
 
-  const [content, documentation] = await Promise.all([
-    readProjectContent(project.slug),
-    readProjectDocumentation(project.documentationUrl),
-  ]);
+  const content = await readProjectContent(slug);
 
   if (!content) {
     notFound();
   }
+
+  const project = applyProjectEditorData(baseProject, content.metadata);
+  const documentation = await readProjectDocumentation(
+    project.documentationUrl,
+  );
 
   return (
     <>

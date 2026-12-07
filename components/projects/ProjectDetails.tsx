@@ -40,35 +40,39 @@ export function ProjectDetails({
 
       <ProjectProgress value={project.progress} />
 
-      <section className="flex flex-col gap-3" aria-labelledby={stackId}>
-        <Typography.Heading id={stackId} level={sectionHeadingLevel}>
-          {copy.project.stack}
-        </Typography.Heading>
-        <div className="flex flex-wrap gap-2">
-          {project.technologies.map((technology) => (
-            <Chip key={technology} size="sm" variant="secondary">
-              {technology}
-            </Chip>
-          ))}
-        </div>
-      </section>
+      {project.technologies.length > 0 ? (
+        <section className="flex flex-col gap-3" aria-labelledby={stackId}>
+          <Typography.Heading id={stackId} level={sectionHeadingLevel}>
+            {copy.project.stack}
+          </Typography.Heading>
+          <div className="flex flex-wrap gap-2">
+            {project.technologies.map((technology) => (
+              <Chip key={technology} size="sm" variant="secondary">
+                {technology}
+              </Chip>
+            ))}
+          </div>
+        </section>
+      ) : null}
 
-      <section className="flex flex-col gap-3" aria-labelledby={featuresId}>
-        <Typography.Heading id={featuresId} level={sectionHeadingLevel}>
-          {copy.project.highlights}
-        </Typography.Heading>
-        <ul className="flex flex-col gap-2 text-sm text-muted">
-          {project.highlights.map((highlight) => (
-            <li key={highlight.ru} className="flex gap-2">
-              <Check
-                className="mt-0.5 size-4 shrink-0 text-success"
-                aria-hidden="true"
-              />
-              <span>{getText(highlight, locale)}</span>
-            </li>
-          ))}
-        </ul>
-      </section>
+      {project.highlights.length > 0 ? (
+        <section className="flex flex-col gap-3" aria-labelledby={featuresId}>
+          <Typography.Heading id={featuresId} level={sectionHeadingLevel}>
+            {copy.project.highlights}
+          </Typography.Heading>
+          <ul className="flex flex-col gap-2 text-sm text-muted">
+            {project.highlights.map((highlight, index) => (
+              <li key={`${index}-${highlight.ru}`} className="flex gap-2">
+                <Check
+                  className="mt-0.5 size-4 shrink-0 text-success"
+                  aria-hidden="true"
+                />
+                <span>{getText(highlight, locale)}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
 
       {project.screenshots && project.screenshots.length > 0 ? (
         <section className="flex flex-col gap-3" aria-labelledby={mediaId}>
@@ -104,8 +108,11 @@ export function ProjectDetails({
             {copy.project.devLog}
           </Typography.Heading>
           <ol className="flex flex-col gap-3 border-l pl-4">
-            {project.devLog.map((entry) => (
-              <li key={`${entry.date}-${entry.title.ru}`} className="relative">
+            {project.devLog.map((entry, index) => (
+              <li
+                key={`${index}-${entry.date}-${entry.title.ru}`}
+                className="relative"
+              >
                 <span className="absolute left-[-1.31rem] top-1.5 size-2 rounded-full bg-accent" />
                 <p className="text-xs text-muted">{entry.date}</p>
                 <p className="font-medium">{getText(entry.title, locale)}</p>

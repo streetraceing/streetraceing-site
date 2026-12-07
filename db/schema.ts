@@ -11,6 +11,7 @@ import {
   varchar,
 } from 'drizzle-orm/pg-core';
 
+import type { ProjectEditorData } from '@/utils/project-editor';
 import type { DevUpdateTopic } from '@/utils/stats';
 import type { TempChatMessageAttachment } from '@/utils/temp-chat';
 
@@ -59,6 +60,7 @@ export const devUpdates = pgTable(
 
 export const projectContents = pgTable('project_contents', {
   projectSlug: varchar('project_slug', { length: 64 }).primaryKey(),
+  metadata: jsonb('metadata').$type<ProjectEditorData>(),
   imageUrls: text('image_urls')
     .array()
     .notNull()

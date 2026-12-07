@@ -33,6 +33,16 @@ test('rejects non-Markdown files and links outside the configured repository', (
     undefined,
   );
   assert.equal(resolveProjectDocumentationUrl(root, './image.png'), undefined);
+  assert.equal(
+    resolveProjectDocumentationUrl(
+      root,
+      root.replace(
+        'raw.githubusercontent.com',
+        'raw.githubusercontent.com:8443',
+      ),
+    ),
+    undefined,
+  );
 });
 
 test('builds README targets for repository and directory breadcrumbs', () => {

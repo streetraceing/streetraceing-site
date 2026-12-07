@@ -21,11 +21,12 @@ import {
   MAX_PROJECT_IMAGES,
   parseMediaUrls,
 } from '@/utils/media';
+import { parseProjectEditorData } from '@/utils/project-editor';
 import { getProjectBySlug, getProjectHref } from '@/utils/project-catalog';
 
 export const runtime = 'nodejs';
 
-const MAX_PROJECT_CONTENT_REQUEST_BYTES = 32 * 1_024;
+const MAX_PROJECT_CONTENT_REQUEST_BYTES = 1024 * 1024;
 
 type RouteContext = {
   params: Promise<{ slug: string }>;
@@ -62,6 +63,15 @@ export async function PUT(request: Request, context: RouteContext) {
     return bodyResult.response;
   }
 
+  const metadata = parseProjectEditorData(bodyResult.value.metadata);
+  const expectedRevision = bodyResult.value.updatedAt;
+  if (
+    !metadata ||
+    (expectedRevision !== null && typeof expectedRevision !== 'string')
+  ) {
+    return noStoreJson({ error: strings.invalid }, { status: 400 });
+  }
+
   const cloudName = process.env.CLOUDINARY_CLOUD_NAME;
   const imageUrls = parseMediaUrls(
     bodyResult.value.imageUrls,
@@ -91,18 +101,28 @@ export async function PUT(request: Request, context: RouteContext) {
     return databaseGuard;
   }
 
+  const conflict = new Error('Project changed');
   try {
     const storedContent = await db.transaction(async (tx) => {
       // Materialize the row first so concurrent first saves serialize as well.
-      await tx
+      const inserted = await tx
         .insert(projectContents)
         .values({ projectSlug: slug })
-        .onConflictDoNothing();
+        .onConflictDoNothing()
+        .returning({ slug: projectContents.projectSlug });
       const [previousContent] = await tx
-        .select({ imageUrls: projectContents.imageUrls })
+        .select({
+          imageUrls: projectContents.imageUrls,
+          updatedAt: projectContents.updatedAt,
+        })
         .from(projectContents)
         .where(eq(projectContents.projectSlug, slug))
         .for('update');
+
+      const currentRevision = inserted.length
+        ? null
+        : previousContent.updatedAt.toISOString();
+      if (currentRevision !== expectedRevision) throw conflict;
 
       await registerRemovedMediaUploads(
         getRemovedMediaUrls(previousContent.imageUrls, imageUrls, cloudName),
@@ -110,10 +130,17 @@ export async function PUT(request: Request, context: RouteContext) {
       );
       const [stored] = await tx
         .update(projectContents)
-        .set({ imageUrls, updatedAt: new Date() })
+        .set({
+          imageUrls,
+          metadata,
+          updatedAt: new Date(
+            Math.max(Date.now(), previousContent.updatedAt.getTime() + 1),
+          ),
+        })
         .where(eq(projectContents.projectSlug, slug))
         .returning({
           imageUrls: projectContents.imageUrls,
+          metadata: projectContents.metadata,
           updatedAt: projectContents.updatedAt,
         });
       return stored;
@@ -132,6 +159,7 @@ export async function PUT(request: Request, context: RouteContext) {
 
     try {
       revalidatePath(getProjectHref({ slug }));
+      revalidatePath('/');
     } catch {
       // The route is force-dynamic; cache invalidation is only a best-effort extra.
     }
@@ -139,11 +167,14 @@ export async function PUT(request: Request, context: RouteContext) {
     return noStoreJson({
       content: {
         imageUrls: storedContent.imageUrls,
+        metadata: storedContent.metadata,
         updatedAt: storedContent.updatedAt.toISOString(),
       },
     });
-  } catch {
+  } catch (error) {
     await discardPendingMediaUploads(uploadedImageUrls);
+    if (error === conflict)
+      return noStoreJson({ error: strings.conflict }, { status: 409 });
     return noStoreJson({ error: strings.saveFailed }, { status: 500 });
   }
 }

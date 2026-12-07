@@ -1,11 +1,16 @@
 'use client';
 
-import { Button } from '@/components/ui/Button';
-import { useLocale } from '@/app/providers';
+import { Button, ButtonRipple } from '@/components/ui/Button';
+import { useAuthorSession, useLocale } from '@/app/providers';
 import { ProjectCard } from '@/components/projects/ProjectCard';
 import { type ProjectConfig, type ProjectStatus } from '@/utils/config';
 import { getLocaleTag, getText } from '@/utils/i18n';
-import { projects as projectCatalog } from '@/utils/project-catalog';
+import {
+  applyProjectEditorData,
+  projectStatuses,
+  type ProjectEditorData,
+} from '@/utils/project-editor';
+import { projects as defaultCatalog } from '@/utils/project-catalog';
 import {
   Card,
   Label,
@@ -15,7 +20,8 @@ import {
   Typography,
 } from '@heroui/react';
 import Fuse from 'fuse.js';
-import { RotateCcw } from 'lucide-react';
+import Link from 'next/link';
+import { Pencil, RotateCcw } from 'lucide-react';
 import { useDeferredValue, useMemo, useState } from 'react';
 
 type ProjectSort = 'relevance' | 'progress-desc' | 'name-asc';
@@ -30,12 +36,20 @@ type ProjectSearchItem = {
 };
 
 const ALL_FILTER_ID = 'all';
-const projectStatuses = Array.from(
-  new Set(projectCatalog.flatMap((project) => project.status)),
-);
-
-export function ProjectsSection() {
+export function ProjectsSection({
+  overrides,
+}: {
+  overrides: Record<string, ProjectEditorData>;
+}) {
   const { copy, locale } = useLocale();
+  const { session } = useAuthorSession();
+  const projectCatalog = useMemo(
+    () =>
+      defaultCatalog.map((project) =>
+        applyProjectEditorData(project, overrides[project.slug] ?? null),
+      ),
+    [overrides],
+  );
   const [query, setQuery] = useState('');
   const deferredQuery = useDeferredValue(query);
   const [selectedStatus, setSelectedStatus] = useState<ProjectStatus>();
@@ -73,7 +87,7 @@ export function ProjectsSection() {
           ignoreLocation: true,
         },
       ),
-    [copy.project.status, locale],
+    [copy.project.status, locale, projectCatalog],
   );
 
   const projects = useMemo(() => {
@@ -99,7 +113,7 @@ export function ProjectsSection() {
     }
 
     return filtered;
-  }, [collator, deferredQuery, search, selectedStatus, sort]);
+  }, [collator, deferredQuery, projectCatalog, search, selectedStatus, sort]);
 
   return (
     <section
@@ -235,7 +249,22 @@ export function ProjectsSection() {
 
       <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
         {projects.map((project) => (
-          <ProjectCard key={project.slug} project={project} />
+          <div key={project.slug} className="flex min-w-0 flex-col gap-1">
+            <div className="flex flex-1 flex-col">
+              <ProjectCard project={project} />
+            </div>
+            {session?.authenticated ? (
+              <Link
+                href={`/project/${project.slug}/edit`}
+                className="button button--tertiary button--sm self-end"
+                aria-label={`${copy.projectEditor.edit}: ${project.name}`}
+              >
+                <ButtonRipple />
+                <Pencil className="size-4" />
+                {copy.projectEditor.edit}
+              </Link>
+            ) : null}
+          </div>
         ))}
         {projects.length === 0 ? (
           <Card variant="secondary" className="col-span-full">

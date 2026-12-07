@@ -104,7 +104,7 @@ export function resolveProjectDocumentationUrl(
     const targetScope = getRawGitHubScope(targetUrl);
 
     if (
-      targetUrl.hostname !== RAW_GITHUB_HOSTNAME ||
+      targetUrl.origin !== rootUrl.origin ||
       !rootScope ||
       targetScope !== rootScope
     ) {

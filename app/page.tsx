@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import { HomePageContent } from '@/components/home/HomePageContent';
 import { getEmptyDevUpdatesFeed, readDevUpdatesFeed } from '@/lib/dev-updates';
 import { readPublicGitHubCommits } from '@/lib/github-activity';
+import { readProjectOverrides } from '@/lib/project-content';
 import { getServerLocale } from '@/lib/server-locale';
 import { siteConfig } from '@/utils/site';
 import { getText } from '@/utils/i18n';
@@ -36,13 +37,15 @@ export default async function HomePage() {
         .catch(() => ({ feed: getEmptyDevUpdatesFeed(), loaded: false }))
     : Promise.resolve({ feed: getEmptyDevUpdatesFeed(), loaded: false });
 
-  const [devUpdates, githubCommitFeed] = await Promise.all([
+  const [devUpdates, githubCommitFeed, projectOverrides] = await Promise.all([
     devUpdatesPromise,
     readPublicGitHubCommits(),
+    readProjectOverrides(),
   ]);
 
   return (
     <HomePageContent
+      projectOverrides={projectOverrides}
       initialFeed={devUpdates.feed}
       initialFeedLoaded={devUpdates.loaded}
       githubCommitFeed={githubCommitFeed}

@@ -15,14 +15,17 @@ import type {
   DevUpdatesFeed,
   PublicGitHubCommitFeed,
 } from '@/components/stats/types';
+import type { ProjectEditorData } from '@/utils/project-editor';
 import { siteConfig } from '@/utils/config';
 import { Typography } from '@heroui/react';
 
 export function HomePageContent({
+  projectOverrides,
   initialFeed,
   initialFeedLoaded,
   githubCommitFeed,
 }: {
+  projectOverrides: Record<string, ProjectEditorData>;
   initialFeed: DevUpdatesFeed;
   initialFeedLoaded: boolean;
   githubCommitFeed: PublicGitHubCommitFeed;
@@ -65,7 +68,7 @@ export function HomePageContent({
           <SkillsShowcase />
         </section>
 
-        <ProjectsSection />
+        <ProjectsSection overrides={projectOverrides} />
         <StatsSection githubCommitFeed={githubCommitFeed} />
         <NewsSection
           initialFeed={initialFeed}

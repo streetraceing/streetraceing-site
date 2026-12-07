@@ -93,7 +93,7 @@ Dev Notes are authored Markdown. Keep the original author text; do not machine-t
 
 ## Adding content
 
-- Add a project or generic tool in `mainPageConfig` in `utils/config.ts` and provide both locales for every `LocalizedText` field.
+- Register new project slugs or generic tools in `mainPageConfig` in `utils/config.ts` and provide both locales for every `LocalizedText` field. Existing projects can be edited in author mode at `/project/[slug]/edit`.
 - For a generic tool, set its `component` identifier and register the implementation once in `components/tools/ToolPageContent.tsx`; the searchable `/tools` directory is generated from the same config.
 - Tiny URL remains a dedicated route because it has server-backed behavior, but its page must use the same default HeroUI `ToolPageFrame`, form components, alerts, cards, and result presentation as the browser-only tools. Do not add a separate custom surface system for individual tool pages.
 - Tool results should go through `ToolOutput` with the closest format variant (`json`, `typescript`, `diff`, `key-value`, `jwt`, `regex`, `hash`, and so on) instead of adding one-off `<pre>` blocks. Keep highlighting React-rendered; do not inject highlighted HTML.
@@ -129,6 +129,9 @@ Dev Notes are authored Markdown. Keep the original author text; do not machine-t
 - Biography skill icons are registered once in `utils/skills.ts`.
 
 ## Project media and documentation
+
+- Project slugs and fallback content remain in config. After migration `0008_project_metadata`, the nullable `project_contents.metadata` JSONB column stores validated author overrides, and the same row stores the gallery. The home catalog, public project page, SEO and documentation proxy must use the effective overrides. Keep the slug stable so existing links and media scopes remain valid.
+- Author editing is server-gated and uses the existing authenticated content PUT endpoint. Save metadata and image URLs in one transaction, check the prior revision under a row lock, and retain the pending-media cleanup workflow. The editor must fail closed when it cannot read current database data. New links require HTTPS; editable documentation URLs are limited to `raw.githubusercontent.com` Markdown files to avoid arbitrary server-side fetches. Keep icon identifiers serializable and allowlisted.
 
 - News and project originals (up to 20 images per entry, 10 MB each) are uploaded directly from the browser to Cloudinary with a short-lived server signature. Public galleries use a compact horizontal tilt carousel with responsive square transformations up to 1080 × 1080; it supports native horizontal touch scrolling, while the `cover` modal viewer uses the original asset and supports swipe navigation at 100% zoom.
 - PostgreSQL stores only validated original Cloudinary delivery URLs. Never store image binaries, transformed preview URLs, or base64 payloads in the database.

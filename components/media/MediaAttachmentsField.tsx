@@ -3,7 +3,7 @@
 
 import { Button } from '@/components/ui/Button';
 import { Alert, Typography } from '@heroui/react';
-import { ImagePlus, Trash2 } from 'lucide-react';
+import { ArrowDown, ArrowUp, ImagePlus, Trash2 } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 
 import {
@@ -11,6 +11,53 @@ import {
   isAllowedMediaType,
   MAX_MEDIA_SOURCE_BYTES,
 } from '@/utils/media';
+
+function moveItem<T>(items: T[], index: number, offset: number): T[] {
+  const target = index + offset;
+  if (target < 0 || target >= items.length) return items;
+  const next = [...items];
+  [next[index], next[target]] = [next[target], next[index]];
+  return next;
+}
+
+function ReorderButtons({
+  index,
+  total,
+  labels,
+  onMove,
+}: {
+  index: number;
+  total: number;
+  labels: { up: string; down: string };
+  onMove: (offset: number) => void;
+}) {
+  return (
+    <div className="absolute bottom-2 left-2 flex gap-1">
+      <Button
+        type="button"
+        size="sm"
+        variant="secondary"
+        isIconOnly
+        aria-label={labels.up}
+        isDisabled={index === 0}
+        onPress={() => onMove(-1)}
+      >
+        <ArrowUp className="size-4" />
+      </Button>
+      <Button
+        type="button"
+        size="sm"
+        variant="secondary"
+        isIconOnly
+        aria-label={labels.down}
+        isDisabled={index === total - 1}
+        onPress={() => onMove(1)}
+      >
+        <ArrowDown className="size-4" />
+      </Button>
+    </div>
+  );
+}
 
 function PendingImagePreview({ file }: { file: File }) {
   const [previewUrl, setPreviewUrl] = useState<string>();
@@ -50,6 +97,7 @@ type MediaAttachmentsFieldProps = {
   invalidTypeMessage: string;
   tooLargeMessage: string;
   limitMessage: string;
+  reorderLabels?: { up: string; down: string };
   onExistingUrlsChange: (urls: string[]) => void;
   onPendingFilesChange: (files: File[]) => void;
 };
@@ -65,6 +113,7 @@ export function MediaAttachmentsField({
   invalidTypeMessage,
   tooLargeMessage,
   limitMessage,
+  reorderLabels,
   onExistingUrlsChange,
   onPendingFilesChange,
 }: MediaAttachmentsFieldProps) {
@@ -115,7 +164,7 @@ export function MediaAttachmentsField({
 
       {total > 0 ? (
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-          {existingUrls.map((url) => (
+          {existingUrls.map((url, index) => (
             <div
               key={url}
               className="group relative aspect-square overflow-hidden rounded-lg border bg-default-soft"
@@ -142,6 +191,16 @@ export function MediaAttachmentsField({
               >
                 <Trash2 className="size-4" />
               </Button>
+              {reorderLabels ? (
+                <ReorderButtons
+                  index={index}
+                  total={existingUrls.length}
+                  labels={reorderLabels}
+                  onMove={(offset) =>
+                    onExistingUrlsChange(moveItem(existingUrls, index, offset))
+                  }
+                />
+              ) : null}
             </div>
           ))}
 
@@ -168,6 +227,16 @@ export function MediaAttachmentsField({
               >
                 <Trash2 className="size-4" />
               </Button>
+              {reorderLabels ? (
+                <ReorderButtons
+                  index={index}
+                  total={pendingFiles.length}
+                  labels={reorderLabels}
+                  onMove={(offset) =>
+                    onPendingFilesChange(moveItem(pendingFiles, index, offset))
+                  }
+                />
+              ) : null}
             </div>
           ))}
         </div>
